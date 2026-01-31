@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transaction History</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1b2327",
+                        "text-primary-light": "#11181c",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#637588",
+                        "text-secondary-dark": "#9cb0ba",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#3b4c54",
+                        "success": "#10b981",
+                        "danger": "#ef4444",
+                        "warning": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            min-height: 100dvh;
+        }
+        .pb-safe-area {
+            padding-bottom: env(safe-area-inset-bottom, 1rem);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-primary-light dark:text-text-primary-dark">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden">
+<header class="sticky top-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark/30">
+<div class="flex items-center justify-between px-4 h-16">
+<div class="flex w-12 items-center justify-start">
+<button class="flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</button>
+</div>
+<h1 class="text-lg font-bold flex-1 text-center">Transaction History</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">ios_share</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-6 p-4 pb-safe-area">
+<div class="bg-primary rounded-3xl p-6 shadow-lg shadow-primary/20 relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-white/80 text-sm font-medium mb-1">Total Earnings (This Month)</p>
+<h2 class="text-white text-4xl font-bold tracking-tight">$12,450.00</h2>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex items-center text-xs font-bold bg-white/20 text-white px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-xs mr-1">trending_up</span>
+                            +12.5%
+                        </span>
+<span class="text-white/60 text-xs">vs last month</span>
+</div>
+</div>
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -left-4 -top-4 w-24 h-24 bg-black/10 rounded-full blur-xl"></div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary-dark text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="Search customer or service" type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+<button class="whitespace-nowrap flex items-center gap-1.5 px-4 py-2 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-full text-xs font-semibold">
+<span class="material-symbols-outlined text-base">calendar_today</span>
+                        This Week
+                    </button>
+<button class="whitespace-nowrap flex items-center gap-1.5 px-4 py-2 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-full text-xs font-semibold">
+<span class="material-symbols-outlined text-base">tune</span>
+                        Status
+                    </button>
+<button class="whitespace-nowrap flex items-center gap-1.5 px-4 py-2 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-full text-xs font-semibold">
+<span class="material-symbols-outlined text-base">payments</span>
+                        Method
+                    </button>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between mb-1">
+<h3 class="text-sm font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Recent Transactions</h3>
+<span class="text-xs text-primary font-bold">See All</span>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4 transition-active active:scale-[0.98]">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h4 class="font-bold text-base truncate">Alex Thompson</h4>
+<span class="text-success font-bold text-base">+$120.00</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark truncate">Premium Tech Consultation</p>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-success/10 text-success">Successful</span>
+</div>
+<p class="text-[11px] text-text-secondary-light dark:text-text-secondary-dark mt-2">Oct 24, 2023 • 02:45 PM</p>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4 transition-active active:scale-[0.98]">
+<div class="w-12 h-12 rounded-full bg-warning/10 flex items-center justify-center text-warning">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h4 class="font-bold text-base truncate">Sarah Jenkins</h4>
+<span class="text-text-primary-light dark:text-text-primary-dark font-bold text-base">+$45.50</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark truncate">Software Subscription</p>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-warning/10 text-warning">Pending</span>
+</div>
+<p class="text-[11px] text-text-secondary-light dark:text-text-secondary-dark mt-2">Oct 24, 2023 • 11:20 AM</p>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4 transition-active active:scale-[0.98]">
+<div class="w-12 h-12 rounded-full bg-danger/10 flex items-center justify-center text-danger">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h4 class="font-bold text-base truncate">Michael Chen</h4>
+<span class="text-danger font-bold text-base">-$85.00</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark truncate">Hardware Repair Service</p>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-danger/10 text-danger">Refunded</span>
+</div>
+<p class="text-[11px] text-text-secondary-light dark:text-text-secondary-dark mt-2">Oct 23, 2023 • 09:15 AM</p>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4 transition-active active:scale-[0.98]">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h4 class="font-bold text-base truncate">Elena Rodriguez</h4>
+<span class="text-success font-bold text-base">+$310.00</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark truncate">Custom Development</p>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-success/10 text-success">Successful</span>
+</div>
+<p class="text-[11px] text-text-secondary-light dark:text-text-secondary-dark mt-2">Oct 22, 2023 • 04:30 PM</p>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4 transition-active active:scale-[0.98]">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h4 class="font-bold text-base truncate">David Wilson</h4>
+<span class="text-success font-bold text-base">+$19.99</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark truncate">Cloud Storage Pro</p>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-success/10 text-success">Successful</span>
+</div>
+<p class="text-[11px] text-text-secondary-light dark:text-text-secondary-dark mt-2">Oct 22, 2023 • 10:05 AM</p>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 z-40">
+<button class="flex items-center justify-center gap-2 px-6 py-4 bg-primary text-white rounded-full shadow-xl shadow-primary/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined">download</span>
+<span class="font-bold text-sm uppercase tracking-wide">Export Report</span>
+</button>
+</div>
+</div>
+
+</body></html>

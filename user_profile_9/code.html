@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Operating Hours &amp; Availability</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1b2327",
+                        "text-primary-light": "#11181c",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#637588",
+                        "text-secondary-dark": "#9cb0ba",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#3b4c54",
+                        "success": "#10b981",
+                        "danger": "#ef4444",
+                        "warning": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            min-height: 100dvh;
+        }
+        .pb-safe-area {
+            padding-bottom: env(safe-area-inset-bottom, 1.5rem);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            @apply bg-primary;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            @apply translate-x-5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-primary-light dark:text-text-primary-dark">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden">
+<header class="sticky top-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark/30">
+<div class="flex items-center justify-between px-4 h-16">
+<div class="flex w-12 items-center justify-start">
+<button class="flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</button>
+</div>
+<h1 class="text-lg font-bold flex-1 text-center">Operating Hours</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-6 p-4 pb-32">
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Weekly Schedule</h3>
+<span class="text-xs text-primary font-semibold">Copy to all</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="font-bold text-base">Monday</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-medium text-text-secondary-dark">Open</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-11 h-6 bg-border-dark rounded-full transition-colors duration-200">
+<div class="toggle-dot absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-text-secondary-dark uppercase ml-1">Opening Time</label>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border-border-light dark:border-border-dark border rounded-xl px-3 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" type="time" value="09:00"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-text-secondary-dark uppercase ml-1">Closing Time</label>
+<div class="relative">
+<input class="w-full bg-background-light dark:bg-background-dark border-border-light dark:border-border-dark border rounded-xl px-3 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" type="time" value="18:00"/>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 transition-all">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="font-bold text-base">Tuesday</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-medium text-text-secondary-dark">Open</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-11 h-6 bg-border-dark rounded-full transition-colors duration-200">
+<div class="toggle-dot absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-text-secondary-dark uppercase ml-1">Opening Time</label>
+<input class="w-full bg-background-light dark:bg-background-dark border-border-light dark:border-border-dark border rounded-xl px-3 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" type="time" value="09:00"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-bold text-text-secondary-dark uppercase ml-1">Closing Time</label>
+<input class="w-full bg-background-light dark:bg-background-dark border-border-light dark:border-border-dark border rounded-xl px-3 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" type="time" value="18:00"/>
+</div>
+</div>
+</div>
+<div class="bg-surface-light/50 dark:bg-surface-dark/50 border border-border-light dark:border-border-dark rounded-2xl p-4 transition-all opacity-70">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="font-bold text-base text-text-secondary-dark">Sunday</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-medium text-text-secondary-dark">Closed</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-11 h-6 bg-border-dark/50 rounded-full transition-colors duration-200">
+<div class="toggle-dot absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full transition-transform duration-200"></div>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Special Holidays &amp; Breaks</h3>
+<button class="text-xs text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">add_circle</span> Add
+                </button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-danger/10 flex items-center justify-center text-danger">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-sm">Thanksgiving Break</h4>
+<p class="text-[11px] text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-tight">Nov 23 - Nov 25, 2023</p>
+</div>
+<button class="text-text-secondary-dark">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-warning/10 flex items-center justify-center text-warning">
+<span class="material-symbols-outlined">coffee</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-sm">Daily Lunch Break</h4>
+<p class="text-[11px] text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-tight">13:00 - 14:00 (Everyday)</p>
+</div>
+<button class="text-text-secondary-dark">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 right-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-border-light dark:border-border-dark/30 p-4 pb-safe-area z-40">
+<button class="w-full h-14 bg-primary text-white rounded-2xl shadow-xl shadow-primary/30 active:scale-[0.98] transition-all font-bold text-base flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">save</span>
+            Save Changes
+        </button>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Performance &amp; Reliability</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0b95da",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101c22",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1a2c36",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col mx-auto max-w-md bg-background-light dark:bg-background-dark shadow-xl overflow-hidden">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-50 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer transition-opacity hover:opacity-70">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Performance</h2>
+</div>
+<!-- HeroSection -->
+<div class="@container">
+<div class="p-4">
+<div class="relative flex min-h-[320px] flex-col gap-6 overflow-hidden rounded-xl bg-cover bg-center bg-no-repeat items-center justify-end p-6 pb-10 shadow-lg" data-alt="Abstract blue data streams moving fast representing high speed network" style='background-image: linear-gradient(to bottom, rgba(16, 28, 34, 0) 0%, rgba(16, 28, 34, 0.8) 60%, rgba(16, 28, 34, 1) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzyN15qLimn8_So8xvNhfPQd3eyCEuFAMvpIZ68UnX2ffKEnnwbCarekpnJk0_jtVvA3sl9QlehINVzahUCVaSGFreEuGcFDlqTLrP3KVEX341MGQPudYHV5RczTDL05UJDgDyGRnJ17AlcsusiQsrSdIsRiIBsAG58XYf1duGCl2NHEOSZeZoGLbq9YfSuSEz5CJcDHEB6vqWsi9A--ga75HUCbBoB7ZIRaDVTwu9L6t987NVilGmuC9SXKzqOMLMd4tUlHPgxaL4");'>
+<div class="flex flex-col gap-3 text-center z-10">
+<div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary text-3xl">speed</span>
+</div>
+<h1 class="text-white text-3xl font-black leading-tight tracking-tight drop-shadow-sm">
+                            Built for Speed.<br/>Engineered for Uptime.
+                        </h1>
+<p class="text-slate-200 text-sm font-medium leading-normal max-w-[280px] mx-auto opacity-90">
+                            Kam Tech is designed to ensure a fast, stable, and seamless experience for every user.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="px-4 pb-2">
+<div class="flex items-center justify-between rounded-lg bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 p-3 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+</div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">All Systems Operational</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 dark:text-slate-500 text-sm">chevron_right</span>
+</div>
+</div>
+<!-- SectionHeader -->
+<div class="px-4 pt-6 pb-2">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Core Technologies</h3>
+</div>
+<!-- Cards Container -->
+<div class="flex flex-col gap-4 p-4 pt-0">
+<!-- Card: CDN -->
+<div class="flex flex-col sm:flex-row items-stretch gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 shadow-sm border border-slate-200 dark:border-slate-800/50">
+<div class="flex flex-col gap-2 flex-[3_3_0px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">public</span>
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Global Speed (CDN)</p>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed">
+                        We cache content globally to ensure lightning-fast load times, no matter where you are located.
+                    </p>
+</div>
+<div class="w-full sm:w-24 h-32 sm:h-auto shrink-0 bg-center bg-no-repeat bg-cover rounded-lg overflow-hidden relative" data-alt="Map of global network nodes connecting across continents" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAr-EEuW8KyRgdPO3xOE3A9BVj-gQg6WDgA0qN3GKLAMHvDsK9KgBkevDcIbzzeSe9v2yJfaSUng835p8WG1mBrlj84ZWBZq-3t7IRnq0nbcMZsz-oE2-myQ9eik4XdpLCxK4OguweTeP6SneCqsiPng5B-EL_M47uTKgUntNUmF_jxlefaeQ43mS9Qth4IEJAkgeYpzh-oKYtzJ6_X0mU2rfqsUeQRAiwYFu1ByVU-GX_K-sq28TXaYPAcdVLnYAjgj7c8NTvPtvOY");'>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+</div>
+</div>
+<!-- Card: Databases -->
+<div class="flex flex-col sm:flex-row items-stretch gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 shadow-sm border border-slate-200 dark:border-slate-800/50">
+<div class="flex flex-col gap-2 flex-[3_3_0px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">database</span>
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Data Efficiency</p>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed">
+                        Intelligent database indexing means your search results and transaction history appear instantly.
+                    </p>
+</div>
+<div class="w-full sm:w-24 h-32 sm:h-auto shrink-0 bg-center bg-no-repeat bg-cover rounded-lg overflow-hidden relative" data-alt="Abstract close up of computer server lights and data storage" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvWCFopIjAaPZ6Qf_J6MPMHINTHFmp0PfUx6M8g-Oh972_xWbZPrXrqq_N7CRDIeNjpfksGS4Pj7ryxPn4uZsxUVN6HyLdlKZa34xgH01I8EOcW0FSoIO4mmfHnmh9xgjxMZnz8OPzbQD2-FuZ7bRUHqOvJT5sJ5cYlS9e_OQRZpWBnRTVEhK0v1bESn2j2kQL4jZlr0Gxn_MtrxSp4FhtgYmdvNlp0ngKgC8e-8AK7eO-m4Jr9P3FU8lwJ4p5g9KL5IH1KpZrLrIB");'>
+<div class="absolute inset-0 bg-indigo-500/10 mix-blend-overlay"></div>
+</div>
+</div>
+<!-- Card: Async -->
+<div class="flex flex-col sm:flex-row items-stretch gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 shadow-sm border border-slate-200 dark:border-slate-800/50">
+<div class="flex flex-col gap-2 flex-[3_3_0px]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">sync_lock</span>
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Always Responsive</p>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed">
+                        Heavy lifting happens in the background, keeping the app smooth while you continue working.
+                    </p>
+</div>
+<div class="w-full sm:w-24 h-32 sm:h-auto shrink-0 bg-center bg-no-repeat bg-cover rounded-lg overflow-hidden relative" data-alt="Abstract clock gears and flowing time concept" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAy6ySd4Z7wBvpxEgrcqKv73zaIuMH0oHhUcK2qRY88gZRib7hR-f8_pWZr0IDfnM1rwN1Az80vhralbhJmrxZ9lCvcwNIVCDx1OElRcAkVS_Mh6wICMGu7-2OCxUBkCabfFCy-TpzP3ERiEfyOOqNSevoXPBjLeiKzRgPkTJRj1Ytq1PaTeRiPlEFO4VHwa_ScrYd1deHFVgI9lmVBOk3aVWtI5vnhFpXtJTJsREqLa6KC7vHzrFg7m-qC4Z7nTbECf6fCuptUS53B");'>
+<div class="absolute inset-0 bg-teal-500/10 mix-blend-overlay"></div>
+</div>
+</div>
+</div>
+<!-- Footer / CTA -->
+<div class="p-4 pt-2 pb-8">
+<button class="w-full flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-6 transition-colors shadow-lg shadow-primary/20">
+<span>View Detailed Metrics</span>
+<span class="material-symbols-outlined text-lg">bar_chart</span>
+</button>
+<p class="text-center text-xs text-slate-400 mt-4">
+                Last updated: Just now
+            </p>
+</div>
+<div class="h-5 bg-background-light dark:bg-background-dark"></div>
+</div>
+</body></html>

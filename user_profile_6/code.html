@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Create Promotion</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1b2327",
+                        "text-primary-light": "#11181c",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#637588",
+                        "text-secondary-dark": "#9cb0ba",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#3b4c54",
+                        "success": "#10b981",
+                        "danger": "#ef4444",
+                        "warning": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            min-height: 100dvh;
+        }
+        .pb-safe-area {
+            padding-bottom: env(safe-area-inset-bottom, 1rem);
+        }input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-32">
+<div class="sticky top-0 z-20 flex flex-col bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-b border-border-light dark:border-border-dark/30">
+<div class="flex items-center justify-between p-4">
+<div class="flex w-12 items-center justify-start">
+<button class="flex items-center justify-center text-text-primary-light dark:text-text-primary-dark">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+</div>
+<h2 class="text-text-primary-light dark:text-text-primary-dark text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Create Promotion</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6 p-4">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">Promotion Name</label>
+<input class="w-full bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark rounded-xl px-4 py-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:ring-primary focus:border-primary placeholder:text-text-secondary-light/50 dark:placeholder:text-text-secondary-dark/30" placeholder="e.g. Summer Special 2024" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">Discount Code</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark rounded-xl px-4 py-3 pr-24 text-sm text-text-primary-light dark:text-text-primary-dark focus:ring-primary focus:border-primary placeholder:text-text-secondary-light/50 dark:placeholder:text-text-secondary-dark/30 uppercase" placeholder="SUMMER24" type="text"/>
+<button class="absolute right-2 px-3 py-1.5 bg-primary/10 text-primary text-xs font-bold rounded-lg hover:bg-primary/20 transition-colors">Generate</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">Discount Type</label>
+<select class="w-full bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark rounded-xl px-4 py-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:ring-primary focus:border-primary appearance-none">
+<option>Percentage (%)</option>
+<option>Fixed Amount ($)</option>
+</select>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">Discount Value</label>
+<input class="w-full bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark rounded-xl px-4 py-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:ring-primary focus:border-primary placeholder:text-text-secondary-light/50 dark:placeholder:text-text-secondary-dark/30" placeholder="15" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">Start Date</label>
+<div class="relative">
+<input class="w-full bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark rounded-xl px-4 py-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:ring-primary focus:border-primary" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">End Date</label>
+<div class="relative">
+<input class="w-full bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark rounded-xl px-4 py-3 text-sm text-text-primary-light dark:text-text-primary-dark focus:ring-primary focus:border-primary" type="date"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<label class="text-sm font-semibold text-text-primary-light dark:text-text-primary-dark">Applicable Services</label>
+<div class="space-y-3">
+<label class="flex items-center justify-between p-4 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">apps</span>
+<span class="text-sm font-medium text-text-primary-light dark:text-text-primary-dark">All Services</span>
+</div>
+<input checked="" class="w-5 h-5 text-primary border-border-light dark:border-border-dark focus:ring-primary bg-transparent" name="services" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-4 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark">checklist</span>
+<span class="text-sm font-medium text-text-primary-light dark:text-text-primary-dark">Specific Services</span>
+</div>
+<input class="w-5 h-5 text-primary border-border-light dark:border-border-dark focus:ring-primary bg-transparent" name="services" type="radio"/>
+</label>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm border-t border-border-light dark:border-border-dark p-4 pb-safe-area z-30">
+<button class="w-full py-4 bg-primary text-white rounded-2xl text-base font-bold shadow-lg shadow-primary/25 active:scale-[0.98] transition-all">
+                Create Promotion
+            </button>
+</div>
+</div>
+
+</body></html>

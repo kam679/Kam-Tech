@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Profile Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1b2327",
+                        "text-primary-light": "#11181c",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#637588",
+                        "text-secondary-dark": "#9cb0ba",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#3b4c54",
+                        "success": "#10b981",
+                        "danger": "#ef4444",
+                        "warning": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            min-height: 100dvh;
+        }
+        .pb-safe-area {
+            padding-bottom: env(safe-area-inset-bottom, 1rem);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-primary-light dark:text-text-primary-dark">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden">
+<div class="sticky top-0 z-50 bg-primary/95 backdrop-blur-md px-4 py-2 text-center border-b border-primary-light/20">
+<p class="text-white text-[10px] font-bold uppercase tracking-widest">Preview Mode: This is how customers see your profile</p>
+</div>
+<header class="absolute top-10 left-0 right-0 z-30 px-4">
+<div class="flex items-center justify-between">
+<button class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl leading-none">arrow_back_ios_new</span>
+</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl leading-none">share</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-black/30 backdrop-blur-md flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl leading-none">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1">
+<div class="relative h-64 w-full">
+<img alt="Business Cover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-thk0H33pLYgJ3ZEYoHUULQ8FE9Vl_xFJc1qsCrfVppqiBGt3F9zk8H3xBK9PoAoImONuAlYbwjzyVmBBckiPHARwYhbwdoUqUKQOvpgi3u5RQaxdZliTWltfFifG6bIPY2lkUywTC1e4Mj7QswVASFZMeEy32Osr5vYEoGssHyj-bnAGR6iREUsLpnv15QRZl7DjWe25h4ATvCbouehgGCa9Gmumw2fevwW0vmGV-HAs11_UKhfyllZOtUxFQ9pn9Av9XNT2tbPn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent"></div>
+</div>
+<div class="px-4 -mt-12 relative z-20">
+<div class="bg-surface-light dark:bg-surface-dark rounded-3xl p-6 shadow-xl border border-border-light dark:border-border-dark/30">
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-2xl bg-white p-1 shadow-lg -mt-16 mb-4">
+<img alt="Logo" class="w-full h-full object-contain rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgZ-wLx2d4ZOkGsulsdbFyQnELO_2eu5bzH3ih7exc3pmCOCjgVdLd3gWeEpfDllxRK9Wjxi3T9IfQmAcosSss0cBcfVrjZjntisx_xhVUQWHX0UQMVczi1-fdSJ6_NswgTbmeObVeqhYxK169SsPMvHo3DRLx2NOOO0s8Mz5Q1AErvkC8nJcqaI1n7z9jH6sOhfabNXXiViIBFivnCwyqeP0ReNpnB7Kf7E0ZlLJk8oXvqEMCZYTO2HP4y88EdfYB_v8fOuFYRppX"/>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<h1 class="text-2xl font-bold">Kam Tech Solutions</h1>
+<span class="material-symbols-outlined text-primary text-xl fill-1">verified</span>
+</div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm mb-4">Managed IT &amp; Software Development</p>
+<div class="flex items-center gap-6 py-4 border-y border-border-light dark:border-border-dark/30 w-full justify-center">
+<div class="text-center">
+<div class="flex items-center gap-1 justify-center text-primary">
+<span class="material-symbols-outlined text-lg fill-1">star</span>
+<span class="font-bold">4.9</span>
+</div>
+<p class="text-[10px] uppercase font-semibold text-text-secondary-light dark:text-text-secondary-dark">128 Reviews</p>
+</div>
+<div class="w-[1px] h-8 bg-border-light dark:border-border-dark/30"></div>
+<div class="text-center">
+<div class="flex items-center gap-1 justify-center text-primary">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+<span class="font-bold">5y+</span>
+</div>
+<p class="text-[10px] uppercase font-semibold text-text-secondary-light dark:text-text-secondary-dark">Experience</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-8 pb-32">
+<section>
+<h3 class="text-lg font-bold mb-3">About</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm leading-relaxed">
+                    At Kam Tech, we provide world-class technical support and custom software solutions tailored for small to mid-sized businesses. Our expert team specializes in cloud infrastructure, cybersecurity, and bespoke application development.
+                </p>
+</section>
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Services</h3>
+<button class="text-primary text-sm font-bold">View All</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-2xl border border-border-light dark:border-border-dark/30 flex justify-between items-center">
+<div>
+<h4 class="font-bold text-sm">Technical Consultation</h4>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">60 min • One-on-one session</p>
+</div>
+<div class="text-right">
+<span class="font-bold text-primary">$85.00</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-2xl border border-border-light dark:border-border-dark/30 flex justify-between items-center">
+<div>
+<h4 class="font-bold text-sm">System Optimization</h4>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">90 min • Remote or On-site</p>
+</div>
+<div class="text-right">
+<span class="font-bold text-primary">$120.00</span>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold mb-3">Operating Hours</h3>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border border-border-light dark:border-border-dark/30">
+<div class="flex justify-between py-1 text-sm">
+<span class="text-text-secondary-light dark:text-text-secondary-dark">Mon - Fri</span>
+<span class="font-semibold">09:00 AM - 06:00 PM</span>
+</div>
+<div class="flex justify-between py-1 text-sm">
+<span class="text-text-secondary-light dark:text-text-secondary-dark">Saturday</span>
+<span class="font-semibold">10:00 AM - 02:00 PM</span>
+</div>
+<div class="flex justify-between py-1 text-sm">
+<span class="text-text-secondary-light dark:text-text-secondary-dark">Sunday</span>
+<span class="text-danger font-semibold">Closed</span>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold mb-3">Location</h3>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark/30 overflow-hidden">
+<div class="h-40 w-full relative">
+<img alt="Map Location" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0OlwzPGwvBdK0tlzKlUITJ4KJAUWImmuYSx62iVsVCTBh_Fqjvmkyg08BIZBtNtmaZxDudwNMKESXoq6seN_wlXt-b1TmwpCC2T2d1-PwOBzEPwx3AiHRBGDnVjlE1k5Lhx8rRBwXfnmplnDjNrY_5S5mMcKdD85HuI1kWq2s0mQ24MSVyFFOjBgbEUbkPeKedwQQNtcBsfxrrTraXYnouzdF-HQglg2Vv8ubtUtEwOiAz3E85c9gH3DfcjAS5LAgXgxVJNB3Rpky"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-8 h-8 bg-primary rounded-full border-4 border-white flex items-center justify-center shadow-lg">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">123 Tech Avenue, Silicon Valley, CA 94025</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-lg border-t border-border-light dark:border-border-dark/30 z-40 pb-safe-area">
+<button class="w-full py-4 bg-primary text-white font-bold rounded-2xl shadow-xl shadow-primary/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calendar_month</span>
+            BOOK NOW
+        </button>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Kam Tech Prototype</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#18242a", // Normalized surface dark
+                        "secondary-text": "#64748b",
+                        "dark-secondary-text": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        /* Hide scrollbar for clean UI in horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    
+    <!-- React Dependencies -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+        // --- Components ---
+
+        const LoginScreen = () => {
+            const navigate = useNavigate();
+            const [authMode, setAuthMode] = useState('login');
+
+            const handleLogin = (e) => {
+                e.preventDefault();
+                navigate('/marketplace');
+            };
+
+            return (
+                <div className="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark font-display overflow-x-hidden transition-colors duration-200">
+                    {/* Top App Bar */}
+                    <div className="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between">
+                        <button className="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-surface-dark transition-colors">
+                            <span className="material-symbols-outlined">arrow_back</span>
+                        </button>
+                        <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] text-center">Kam Tech</h2>
+                        <div className="size-10"></div>
+                    </div>
+
+                    {/* Scrollable Content */}
+                    <div className="flex-1 flex flex-col px-6 pt-4 pb-10 max-w-md mx-auto w-full">
+                        {/* Branding */}
+                        <div className="flex justify-center mb-6">
+                            <div className="size-20 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center shadow-lg shadow-primary/20">
+                                <span className="material-symbols-outlined text-white text-[40px]">hub</span>
+                            </div>
+                        </div>
+
+                        <h2 className="text-slate-900 dark:text-white tracking-tight text-[28px] font-bold leading-tight text-center mb-2">Welcome Back</h2>
+                        <p className="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal text-center mb-8">
+                            Log in to manage your bookings, payments, and connect with businesses.
+                        </p>
+
+                        {/* Tabs */}
+                        <div className="flex w-full mb-8">
+                            <div className="flex w-full items-center justify-center rounded-xl bg-slate-200 dark:bg-surface-dark p-1">
+                                <label className="flex-1 cursor-pointer" onClick={() => setAuthMode('login')}>
+                                    <input className="peer sr-only" name="auth-mode" type="radio" value="login" checked={authMode === 'login'} readOnly />
+                                    <div className={`flex h-10 items-center justify-center rounded-lg text-sm font-medium transition-all ${authMode === 'login' ? 'bg-white dark:bg-[#233038] text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-400'}`}>
+                                        Login
+                                    </div>
+                                </label>
+                                <label className="flex-1 cursor-pointer" onClick={() => setAuthMode('register')}>
+                                    <input className="peer sr-only" name="auth-mode" type="radio" value="register" checked={authMode === 'register'} readOnly />
+                                    <div className={`flex h-10 items-center justify-center rounded-lg text-sm font-medium transition-all ${authMode === 'register' ? 'bg-white dark:bg-[#233038] text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-slate-400'}`}>
+                                        Register
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        {/* Form */}
+                        <form onSubmit={handleLogin} className="flex flex-col gap-5">
+                            <label className="flex flex-col w-full">
+                                <span className="text-slate-900 dark:text-white text-sm font-medium leading-normal pb-2">Email or Phone</span>
+                                <div className="relative flex w-full items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/50 transition-all overflow-hidden">
+                                    <input className="flex w-full min-w-0 flex-1 resize-none bg-transparent text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none h-14 placeholder:text-slate-400 px-4 text-base font-normal leading-normal" placeholder="user@example.com" type="text" />
+                                    <div className="flex items-center justify-center pr-4 text-slate-400">
+                                        <span className="material-symbols-outlined">mail</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label className="flex flex-col w-full">
+                                <span className="text-slate-900 dark:text-white text-sm font-medium leading-normal pb-2">Password</span>
+                                <div className="relative flex w-full items-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark focus-within:border-primary focus-within:ring-1 focus-within:ring-primary/50 transition-all overflow-hidden">
+                                    <input className="flex w-full min-w-0 flex-1 resize-none bg-transparent text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none h-14 placeholder:text-slate-400 px-4 text-base font-normal leading-normal" placeholder="••••••••" type="password" />
+                                    <button type="button" className="flex items-center justify-center pr-4 text-slate-400 hover:text-primary transition-colors focus:outline-none">
+                                        <span className="material-symbols-outlined">visibility_off</span>
+                                    </button>
+                                </div>
+                            </label>
+                            <div className="flex justify-end">
+                                <a className="text-primary text-sm font-medium hover:text-blue-400 transition-colors" href="#">Forgot Password?</a>
+                            </div>
+                            <button className="mt-2 flex w-full items-center justify-center rounded-xl bg-primary h-14 text-white text-base font-bold tracking-wide shadow-lg shadow-primary/25 hover:bg-blue-500 active:scale-[0.98] transition-all">
+                                {authMode === 'login' ? 'Login' : 'Create Account'}
+                            </button>
+                        </form>
+
+                        <div className="relative flex py-4 items-center">
+                            <div className="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+                            <span className="flex-shrink-0 mx-4 text-slate-400 text-sm">Or continue with</span>
+                            <div className="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4">
+                            <button className="flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-[#233038] transition-colors">
+                                <img alt="Google Logo" className="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZNCgEo6eOiGcQDc0c_2QJF1LRoAB8HhjhFR0FiqkH-gV-nZ1RnwERZ547y-pL3L6b9zUCqAY_xaLn9Q7Vi_rDQjewVU6wRwiiMz6gIOXI30d47fShQx7l76LYbqgosIlCAKV9jH0KDhw_fqjvPnte4g4dQ0SIkz5iHSNTod5k821dKCFIpkjDoxxKzTplzQkD8Rxgvyr4JLViZ3THWIiQ0a_x8lFcr2a_IAjLC7U1s0GdhHBmzKkzUOAHBUJaVkyRrynXW7YYXiyS"/>
+                                <span className="text-slate-700 dark:text-white text-sm font-medium">Google</span>
+                            </button>
+                            <button className="flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-[#233038] transition-colors">
+                                <span className="material-symbols-outlined text-slate-900 dark:text-white text-[22px]">ios</span>
+                                <span className="text-slate-700 dark:text-white text-sm font-medium">Apple</span>
+                            </button>
+                        </div>
+                        
+                        {/* Prototype Navigation Footer */}
+                        <div className="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800">
+                             <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4 text-center">About Platform</h3>
+                             <div className="flex justify-center gap-4 text-sm font-medium text-primary">
+                                <Link to="/technology" className="hover:underline">Technology</Link>
+                                <Link to="/security" className="hover:underline">Security</Link>
+                                <Link to="/performance" className="hover:underline">Performance</Link>
+                             </div>
+                        </div>
+                    </div>
+
+                    <div className="fixed top-[-20%] right-[-20%] w-[50%] h-[50%] bg-primary/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+                </div>
+            );
+        };
+
+        const TechnologyScreen = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display antialiased selection:bg-primary selection:text-white">
+                    <div className="sticky top-0 z-50 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-transparent dark:border-white/5 backdrop-blur-md bg-opacity-95 dark:bg-opacity-95">
+                        <button onClick={() => navigate(-1)} className="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                            <span className="material-symbols-outlined">arrow_back_ios_new</span>
+                        </button>
+                        <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Our Technology</h2>
+                    </div>
+                    
+                    <div className="flex-1 overflow-y-auto max-w-md mx-auto w-full">
+                        <div className="p-4 pt-2">
+                            <div className="flex flex-col items-stretch justify-start rounded-xl shadow-sm bg-surface-light dark:bg-surface-dark overflow-hidden border border-slate-100 dark:border-white/5">
+                                <div className="w-full bg-center bg-no-repeat h-48 bg-cover relative" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAY4mPmIv33eRxgezKTr2-bvQnmKxv7jMgBS4KIdSPO5_Xhc1J3kB7hOJTX6js4eh0xA1Xs3AoB3ylk_NMZk_HA7TnIoKqG23xVE8gNzy97dfCOMddRUKLPk55FljpGTIK5NY56_Er-aF2rnWTHai0YcGDfzOrm93-h5n39LUqJE_sj0kmqE-Hhu9LgBrAMnHoOaA1t_CW1cbhQXib84LqJL0s2MDOc_ZWK3tWWe73SU5CRV1Dp1oX9kaFZp3zQ56AbGzLkkyB_deyc")'}}>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-surface-light/80 dark:from-surface-dark/90 to-transparent"></div>
+                                </div>
+                                <div className="flex w-full grow flex-col items-stretch justify-center gap-1 -mt-12 relative z-10 px-4 pb-6">
+                                    <div className="flex items-center gap-2 mb-2">
+                                        <div className="flex h-7 items-center justify-center gap-x-2 rounded-full bg-green-500/10 border border-green-500/20 pl-2.5 pr-3 backdrop-blur-sm">
+                                            <span className="relative flex h-2 w-2">
+                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                                            </span>
+                                            <p className="text-green-700 dark:text-green-400 text-xs font-semibold leading-normal">System Operational</p>
+                                        </div>
+                                    </div>
+                                    <p className="text-slate-900 dark:text-white text-2xl font-bold leading-tight tracking-tight">Built for Speed & Safety</p>
+                                    <p className="text-slate-500 dark:text-slate-400 text-base font-normal leading-relaxed mt-2">
+                                        We leverage advanced architectural patterns to provide a reliable platform for your daily needs.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="px-4 pb-2">
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 ml-1">Core Architecture</h3>
+                        </div>
+
+                        <div className="flex flex-col gap-3 px-4 pb-8">
+                            {[
+                                {icon: 'view_in_ar', title: 'Modular Design', desc: 'Just like building blocks, our system is made of independent parts. If one part needs an update, the rest keeps running smoothly.'},
+                                {icon: 'cloud_sync', title: 'Infinite Scalability', desc: 'Whether it\'s 10 users or 10 million, our cloud engine grows instantly to meet demand, so you never experience lag.'},
+                                {icon: 'verified_user', title: 'Bank-Grade Protection', desc: 'Your data is encrypted from end-to-end. We use industry-leading standards to keep your payments and personal info safe.'}
+                            ].map((feature, i) => (
+                                <div key={i} className="flex gap-4 bg-surface-light dark:bg-surface-dark p-4 rounded-xl shadow-sm border border-slate-100 dark:border-white/5 items-start">
+                                    <div className="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
+                                        <span className="material-symbols-outlined" style={{fontSize: '24px'}}>{feature.icon}</span>
+                                    </div>
+                                    <div className="flex flex-1 flex-col justify-center">
+                                        <p className="text-slate-900 dark:text-white text-base font-bold leading-normal">{feature.title}</p>
+                                        <p className="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed mt-1">{feature.desc}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="p-4 pt-0 mb-6">
+                            <button className="w-full group bg-surface-light dark:bg-surface-dark border border-primary/30 hover:border-primary/60 hover:bg-primary/5 active:scale-[0.98] transition-all duration-200 py-3 px-4 rounded-xl flex items-center justify-center gap-2">
+                                <span className="text-primary font-bold text-sm">Read Technical Whitepaper</span>
+                                <span className="material-symbols-outlined text-primary text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </button>
+                            <p className="text-center text-slate-400 dark:text-slate-600 text-xs mt-6">
+                                Powered by Kam Tech Engineering v2.4.0
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const SecurityScreen = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased">
+                    <div className="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto border-x border-slate-200 dark:border-slate-800">
+                        <div className="sticky top-0 z-50 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+                            <button onClick={() => navigate(-1)} className="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer hover:opacity-70 transition-opacity">
+                                <span className="material-symbols-outlined text-2xl">arrow_back_ios_new</span>
+                            </button>
+                            <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Security & Privacy</h2>
+                        </div>
+
+                        <div className="@container">
+                            <div className="flex flex-col gap-6 px-4 py-6">
+                                <div className="w-full bg-center bg-no-repeat aspect-[2/1] bg-cover rounded-xl overflow-hidden shadow-lg relative" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHM6nzl8VOR-ylT4avRQSfydrkqmQALaAVulsj7b2XzeEXJ0k2k4FdVjqn9t7CQd_JFGzAvwWqnh-0fYmj-hF6xFOzss-ISLuGNEspdoIJKwsI5QAmRSFn-wedLuNqjGZr3U5o2ZVSPNWquCTVhXYx3U52Wu-zumggg8zibGbXzkw8qAziXnIMvXWb7s9zVBjA6Yyc9JSWcqhupdkNJNGgItLntGc_DM0wlR5afVzt2HfHsOgSeQAd78gT0fp2k9xAp9csdkLkLvrN")'}}>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-background-dark/90 to-transparent"></div>
+                                    <div className="absolute bottom-4 left-4 right-4">
+                                        <span className="material-symbols-outlined text-white text-4xl mb-2">verified_user</span>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col gap-2 text-left">
+                                    <h1 className="text-slate-900 dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">Your trust is our priority</h1>
+                                    <h2 className="text-slate-600 dark:text-slate-400 text-base font-normal leading-relaxed">At Kam Tech, we are committed to protecting your data and privacy with industry-leading security standards.</h2>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="px-4 pb-2 pt-2">
+                            <h2 className="text-slate-900 dark:text-white tracking-tight text-xl font-bold leading-tight text-left">Security Measures</h2>
+                        </div>
+
+                        <div className="flex flex-col gap-10 px-4 py-4 @container">
+                            <div className="grid grid-cols-1 gap-4">
+                                {[
+                                    {icon: 'lock', title: 'Data Encryption', desc: 'We use TLS 1.2+ for data in transit and AES-256 for data at rest.'},
+                                    {icon: 'credit_card', title: 'Secure Payments', desc: 'Payments are processed via PCI-DSS compliant partners; we never store card details.'},
+                                    {icon: 'vpn_key', title: 'Secure API Access', desc: 'Strict authentication protocols ensure only authorized requests interact with your data.'},
+                                    {icon: 'visibility', title: 'Activity Monitoring', desc: 'Continuous logging and 24/7 monitoring help us detect and prevent suspicious activity.'}
+                                ].map((item, i) => (
+                                    <div key={i} className="flex flex-row items-start gap-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1b2327] p-5 shadow-sm">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 dark:bg-primary/20">
+                                            <span className="material-symbols-outlined text-primary">{item.icon}</span>
+                                        </div>
+                                        <div className="flex flex-col gap-1">
+                                            <h2 className="text-slate-900 dark:text-white text-base font-bold leading-tight">{item.title}</h2>
+                                            <p className="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">{item.desc}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="px-4 pb-2 pt-4">
+                            <h2 className="text-slate-900 dark:text-white tracking-tight text-xl font-bold leading-tight text-left">Resources</h2>
+                        </div>
+
+                        <div className="px-4 pb-12">
+                            <div className="flex flex-col gap-3">
+                                {['Read Privacy Policy', 'Contact Security Team'].map((text, i) => (
+                                    <button key={i} className="flex items-center justify-between w-full p-4 rounded-xl bg-slate-100 dark:bg-[#1b2327] hover:bg-slate-200 dark:hover:bg-[#252f35] transition-colors group">
+                                        <div className="flex items-center gap-3">
+                                            <span className="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors">{i===0 ? 'description' : 'security'}</span>
+                                            <span className="text-slate-900 dark:text-white font-medium">{text}</span>
+                                        </div>
+                                        <span className="material-symbols-outlined text-slate-400 text-sm">arrow_forward_ios</span>
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="mt-8 mb-4 text-center">
+                                <p className="text-xs text-slate-400 dark:text-slate-600">Kam Tech v4.2.0 • Build 20231024</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const PerformanceScreen = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-200">
+                    <div className="relative flex h-auto min-h-screen w-full flex-col mx-auto max-w-md bg-background-light dark:bg-background-dark shadow-xl overflow-hidden">
+                        <div className="sticky top-0 z-50 flex items-center bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+                            <button onClick={() => navigate(-1)} className="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer transition-opacity hover:opacity-70">
+                                <span className="material-symbols-outlined text-2xl">arrow_back_ios</span>
+                            </button>
+                            <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Performance</h2>
+                        </div>
+
+                        <div className="@container">
+                            <div className="p-4">
+                                <div className="relative flex min-h-[320px] flex-col gap-6 overflow-hidden rounded-xl bg-cover bg-center bg-no-repeat items-center justify-end p-6 pb-10 shadow-lg" style={{backgroundImage: 'linear-gradient(to bottom, rgba(16, 28, 34, 0) 0%, rgba(16, 28, 34, 0.8) 60%, rgba(16, 28, 34, 1) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzyN15qLimn8_So8xvNhfPQd3eyCEuFAMvpIZ68UnX2ffKEnnwbCarekpnJk0_jtVvA3sl9QlehINVzahUCVaSGFreEuGcFDlqTLrP3KVEX341MGQPudYHV5RczTDL05UJDgDyGRnJ17AlcsusiQsrSdIsRiIBsAG58XYf1duGCl2NHEOSZeZoGLbq9YfSuSEz5CJcDHEB6vqWsi9A--ga75HUCbBoB7ZIRaDVTwu9L6t987NVilGmuC9SXKzqOMLMd4tUlHPgxaL4")'}}>
+                                    <div className="flex flex-col gap-3 text-center z-10">
+                                        <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 backdrop-blur-sm">
+                                            <span className="material-symbols-outlined text-primary text-3xl">speed</span>
+                                        </div>
+                                        <h1 className="text-white text-3xl font-black leading-tight tracking-tight drop-shadow-sm">Built for Speed.<br/>Engineered for Uptime.</h1>
+                                        <p className="text-slate-200 text-sm font-medium leading-normal max-w-[280px] mx-auto opacity-90">Kam Tech is designed to ensure a fast, stable, and seamless experience for every user.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="px-4 pb-2">
+                            <div className="flex items-center justify-between rounded-lg bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 p-3 shadow-sm">
+                                <div className="flex items-center gap-3">
+                                    <div className="relative flex h-3 w-3">
+                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                                        <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                                    </div>
+                                    <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">All Systems Operational</span>
+                                </div>
+                                <span className="material-symbols-outlined text-slate-400 dark:text-slate-500 text-sm">chevron_right</span>
+                            </div>
+                        </div>
+
+                        <div className="px-4 pt-6 pb-2">
+                            <h3 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Core Technologies</h3>
+                        </div>
+
+                        <div className="flex flex-col gap-4 p-4 pt-0">
+                            {[
+                                {icon: 'public', title: 'Global Speed (CDN)', desc: 'We cache content globally to ensure lightning-fast load times, no matter where you are located.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAr-EEuW8KyRgdPO3xOE3A9BVj-gQg6WDgA0qN3GKLAMHvDsK9KgBkevDcIbzzeSe9v2yJfaSUng835p8WG1mBrlj84ZWBZq-3t7IRnq0nbcMZsz-oE2-myQ9eik4XdpLCxK4OguweTeP6SneCqsiPng5B-EL_M47uTKgUntNUmF_jxlefaeQ43mS9Qth4IEJAkgeYpzh-oKYtzJ6_X0mU2rfqsUeQRAiwYFu1ByVU-GX_K-sq28TXaYPAcdVLnYAjgj7c8NTvPtvOY'},
+                                {icon: 'database', title: 'Data Efficiency', desc: 'Intelligent database indexing means your search results and transaction history appear instantly.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvWCFopIjAaPZ6Qf_J6MPMHINTHFmp0PfUx6M8g-Oh972_xWbZPrXrqq_N7CRDIeNjpfksGS4Pj7ryxPn4uZsxUVN6HyLdlKZa34xgH01I8EOcW0FSoIO4mmfHnmh9xgjxMZnz8OPzbQD2-FuZ7bRUHqOvJT5sJ5cYlS9e_OQRZpWBnRTVEhK0v1bESn2j2kQL4jZlr0Gxn_MtrxSp4FhtgYmdvNlp0ngKgC8e-8AK7eO-m4Jr9P3FU8lwJ4p5g9KL5IH1KpZrLrIB'},
+                                {icon: 'sync_lock', title: 'Always Responsive', desc: 'Heavy lifting happens in the background, keeping the app smooth while you continue working.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAy6ySd4Z7wBvpxEgrcqKv73zaIuMH0oHhUcK2qRY88gZRib7hR-f8_pWZr0IDfnM1rwN1Az80vhralbhJmrxZ9lCvcwNIVCDx1OElRcAkVS_Mh6wICMGu7-2OCxUBkCabfFCy-TpzP3ERiEfyOOqNSevoXPBjLeiKzRgPkTJRj1Ytq1PaTeRiPlEFO4VHwa_ScrYd1deHFVgI9lmVBOk3aVWtI5vnhFpXtJTJsREqLa6KC7vHzrFg7m-qC4Z7nTbECf6fCuptUS53B'}
+                            ].map((item, i) => (
+                                <div key={i} className="flex flex-col sm:flex-row items-stretch gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 shadow-sm border border-slate-200 dark:border-slate-800/50">
+                                    <div className="flex flex-col gap-2 flex-[3_3_0px]">
+                                        <div className="flex items-center gap-2">
+                                            <span className="material-symbols-outlined text-primary text-xl">{item.icon}</span>
+                                            <p className="text-slate-900 dark:text-white text-base font-bold leading-tight">{item.title}</p>
+                                        </div>
+                                        <p className="text-slate-500 dark:text-slate-400 text-sm font-normal leading-relaxed">{item.desc}</p>
+                                    </div>
+                                    <div className="w-full sm:w-24 h-32 sm:h-auto shrink-0 bg-center bg-no-repeat bg-cover rounded-lg overflow-hidden relative" style={{backgroundImage: `url("${item.img}")`}}>
+                                        <div className="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="p-4 pt-2 pb-8">
+                            <button className="w-full flex items-center justify-center gap-2 rounded-full bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-6 transition-colors shadow-lg shadow-primary/20">
+                                <span>View Detailed Metrics</span>
+                                <span className="material-symbols-outlined text-lg">bar_chart</span>
+                            </button>
+                            <p className="text-center text-xs text-slate-400 mt-4">Last updated: Just now</p>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const MarketplaceScreen = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-200">
+                    <div className="relative flex h-auto min-h-screen w-full flex-col mx-auto max-w-md bg-background-light dark:bg-background-dark shadow-xl overflow-hidden">
+                        <div className="sticky top-0 z-50 flex flex-col bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+                            <div className="flex items-center p-4 pb-2 justify-between">
+                                <button onClick={() => navigate('/')} className="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-start cursor-pointer transition-opacity hover:opacity-70">
+                                    <span className="material-symbols-outlined text-2xl">arrow_back_ios</span>
+                                </button>
+                                <h2 className="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Marketplace</h2>
+                                <div className="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-end cursor-pointer transition-opacity hover:opacity-70">
+                                    <span className="material-symbols-outlined text-2xl">shopping_cart</span>
+                                </div>
+                            </div>
+                            <div className="px-4 pb-4">
+                                <div className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <span className="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+                                    </div>
+                                    <input className="block w-full pl-10 pr-3 py-3 border-none rounded-xl leading-5 bg-surface-light dark:bg-surface-dark text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 sm:text-sm" placeholder="Find services, businesses..." type="text" />
+                                    <div className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
+                                        <span className="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">tune</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="pt-4 pb-2">
+                            <div className="flex gap-3 overflow-x-auto px-4 pb-2 no-scrollbar snap-x">
+                                <button className="snap-start shrink-0 flex items-center gap-2 rounded-full bg-primary text-white px-4 py-2 text-sm font-semibold shadow-md shadow-primary/20">
+                                    <span className="material-symbols-outlined text-[18px]">grid_view</span> All
+                                </button>
+                                {['Beauty', 'Home Services', 'Automotive', 'Wellness'].map((cat, i) => (
+                                    <button key={i} className="snap-start shrink-0 flex items-center gap-2 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                        <span className="material-symbols-outlined text-[18px]">{i===0?'brush':i===1?'plumbing':i===2?'directions_car':'fitness_center'}</span>
+                                        {cat}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="px-4 py-2">
+                            <div className="flex items-center justify-between mb-3">
+                                <h3 className="text-slate-900 dark:text-white text-lg font-bold">Popular Near You</h3>
+                                <a className="text-primary text-sm font-semibold hover:underline" href="#">See All</a>
+                            </div>
+                        </div>
+
+                        <div className="flex flex-col gap-4 px-4 pb-20">
+                            {[
+                                {
+                                    title: "Professional PC Repair", company: "Kam Tech Solutions", price: "45.00", rating: "4.9 (128)",
+                                    cat: "Tech Support", catColor: "bg-primary/90", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCzyN15qLimn8_So8xvNhfPQd3eyCEuFAMvpIZ68UnX2ffKEnnwbCarekpnJk0_jtVvA3sl9QlehINVzahUCVaSGFreEuGcFDlqTLrP3KVEX341MGQPudYHV5RczTDL05UJDgDyGRnJ17AlcsusiQsrSdIsRiIBsAG58XYf1duGCl2NHEOSZeZoGLbq9YfSuSEz5CJcDHEB6vqWsi9A--ga75HUCbBoB7ZIRaDVTwu9L6t987NVilGmuC9SXKzqOMLMd4tUlHPgxaL4",
+                                    detailLink: "/service-detail"
+                                },
+                                {
+                                    title: "Full House Cleaning", company: "Sparkle Cleaners", price: "80.00", rating: "4.7 (85)",
+                                    cat: "Home Services", catColor: "bg-purple-600/90", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuCvWCFopIjAaPZ6Qf_J6MPMHINTHFmp0PfUx6M8g-Oh972_xWbZPrXrqq_N7CRDIeNjpfksGS4Pj7ryxPn4uZsxUVN6HyLdlKZa34xgH01I8EOcW0FSoIO4mmfHnmh9xgjxMZnz8OPzbQD2-FuZ7bRUHqOvJT5sJ5cYlS9e_OQRZpWBnRTVEhK0v1bESn2j2kQL4jZlr0Gxn_MtrxSp4FhtgYmdvNlp0ngKgC8e-8AK7eO-m4Jr9P3FU8lwJ4p5g9KL5IH1KpZrLrIB"
+                                },
+                                {
+                                    title: "Express Oil Change", company: "Turbo Auto Care", price: "35.00", rating: "5.0 (42)",
+                                    cat: "Automotive", catColor: "bg-orange-500/90", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAr-EEuW8KyRgdPO3xOE3A9BVj-gQg6WDgA0qN3GKLAMHvDsK9KgBkevDcIbzzeSe9v2yJfaSUng835p8WG1mBrlj84ZWBZq-3t7IRnq0nbcMZsz-oE2-myQ9eik4XdpLCxK4OguweTeP6SneCqsiPng5B-EL_M47uTKgUntNUmF_jxlefaeQ43mS9Qth4IEJAkgeYpzh-oKYtzJ6_X0mU2rfqsUeQRAiwYFu1ByVU-GX_K-sq28TXaYPAcdVLnYAjgj7c8NTvPtvOY"
+                                },
+                                {
+                                    title: "Luxury Spa & Massage", company: "Serenity Wellness", price: "90.00", rating: "4.8 (210)",
+                                    cat: "Beauty", catColor: "bg-pink-500/90", img: "https://lh3.googleusercontent.com/aida-public/AB6AXuAy6ySd4Z7wBvpxEgrcqKv73zaIuMH0oHhUcK2qRY88gZRib7hR-f8_pWZr0IDfnM1rwN1Az80vhralbhJmrxZ9lCvcwNIVCDx1OElRcAkVS_Mh6wICMGu7-2OCxUBkCabfFCy-TpzP3ERiEfyOOqNSevoXPBjLeiKzRgPkTJRj1Ytq1PaTeRiPlEFO4VHwa_ScrYd1deHFVgI9lmVBOk3aVWtI5vnhFpXtJTJsREqLa6KC7vHzrFg7m-qC4Z7nTbECf6fCuptUS53B"
+                                }
+                            ].map((item, i) => (
+                                <Link to={item.detailLink || "#"} key={i} className="group relative flex flex-col overflow-hidden rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 transition-all hover:shadow-md">
+                                    <div className="relative h-40 w-full overflow-hidden">
+                                        <div className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style={{backgroundImage: `url("${item.img}")`}}></div>
+                                        <div className="absolute top-3 right-3 rounded-full bg-white/90 dark:bg-black/60 px-2 py-1 text-xs font-bold backdrop-blur-sm flex items-center gap-1">
+                                            <span className="material-symbols-outlined text-yellow-500 text-[14px] fill-1">star</span>
+                                            {item.rating}
+                                        </div>
+                                        <div className={`absolute top-3 left-3 rounded-full text-white px-2 py-1 text-xs font-bold backdrop-blur-sm ${item.catColor}`}>
+                                            {item.cat}
+                                        </div>
+                                    </div>
+                                    <div className="p-4">
+                                        <div className="flex justify-between items-start mb-1">
+                                            <div>
+                                                <h4 className="text-base font-bold text-slate-900 dark:text-white line-clamp-1">{item.title}</h4>
+                                                <p className="text-xs text-secondary-text dark:text-dark-secondary-text font-medium mb-2">{item.company}</p>
+                                            </div>
+                                            <button className="text-slate-400 hover:text-red-500 transition-colors">
+                                                <span className="material-symbols-outlined">favorite</span>
+                                            </button>
+                                        </div>
+                                        <div className="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+                                            <span className="material-symbols-outlined text-[16px]">schedule</span>
+                                            <span>Available Today</span>
+                                            <span className="mx-1">•</span>
+                                            <span className="material-symbols-outlined text-[16px]">location_on</span>
+                                            <span>2.5 km</span>
+                                        </div>
+                                        <div className="flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3 mt-1">
+                                            <div className="flex flex-col">
+                                                <span className="text-xs text-slate-500">Starting at</span>
+                                                <span className="text-lg font-bold text-slate-900 dark:text-white">${item.price}</span>
+                                            </div>
+                                            <button className="rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-semibold px-4 py-2 transition-colors">
+                                                Book Now
+                                            </button>
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                        
+                        <div className="fixed bottom-6 right-6 z-40 lg:hidden">
+                            <button className="flex items-center justify-center h-14 w-14 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl hover:scale-105 transition-transform">
+                                <span className="material-symbols-outlined text-2xl">map</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ServiceDetailScreen = () => {
+            const navigate = useNavigate();
+            const scrollContainerRef = useRef(null);
+            const [showTitle, setShowTitle] = useState(false);
+
+            useEffect(() => {
+                const container = scrollContainerRef.current;
+                const handleScroll = () => {
+                    if (container && container.scrollTop > 150) {
+                        setShowTitle(true);
+                    } else {
+                        setShowTitle(false);
+                    }
+                };
+                if(container) container.addEventListener('scroll', handleScroll);
+                return () => container && container.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            return (
+                <div className="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased">
+                    <div className="mx-auto flex h-full min-h-screen w-full max-w-md flex-col overflow-hidden bg-background-light dark:bg-background-dark shadow-2xl relative">
+                        <header className="sticky top-0 z-20 flex items-center justify-between bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm p-4 pb-2 border-b border-gray-200 dark:border-gray-800">
+                            <button onClick={() => navigate(-1)} className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors text-slate-900 dark:text-white">
+                                <span className="material-symbols-outlined">arrow_back</span>
+                            </button>
+                            <h2 className={`flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-slate-900 dark:text-white transition-opacity duration-300 ${showTitle ? 'opacity-100' : 'opacity-0'}`}>Service Details</h2>
+                            <div className="flex size-10 items-center justify-end">
+                                <button className="flex cursor-pointer items-center justify-center overflow-hidden rounded-full size-10 bg-transparent text-slate-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                                    <span className="material-symbols-outlined">favorite</span>
+                                </button>
+                            </div>
+                        </header>
+
+                        <main ref={scrollContainerRef} className="flex-1 overflow-y-auto pb-24 scroll-smooth no-scrollbar">
+                            <div className="relative w-full">
+                                <div className="flex snap-x snap-mandatory overflow-x-auto pb-4 no-scrollbar">
+                                    {[
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuBUVs2WjOL4ES7GUrqy72syc9SIgT-XoN66Dir00dKrvx_-8jCMl5hoPmHNoRoUTFtvfrEorYU8TVDj57X3neeGmfC3ldrigymcxThSSQQO3sMDBOJBw3itL7p7tG8NLHqlpBqgx5jl8hDzmqus4a2OJSFbOGFmZiRGdJDEg8hCuj0UXB6MTESSMd5lh6DEKGWiN2fK-I5xjPQQ7UX9WlYvtm_XsVFmnZFttA0PgBUaMzvan21T3EAtbmnhrwHHk1eVdKdrO7oIyvqo',
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuAFFvlrqpQIy0i3SIpr_WY9jmzrbZCqn80xZyys4L8wrBEJOaLtcAmBQrGuZHJunP8lINEsz48C_d47Iv-v9OTVlwn0RfPt4K4RUM-g3HwwXJbie0iSfeZTcUcgj5hQxpZrwxvoWwFPfb2qHOlAFXxCkR0uHfj6mTS8K_4tUB0WFZ9-4gd5n3EaEwjDmXQ-1VqOCOEHiO6Cq5Gab6A-9LZVTU7DSnlDZKfyIB1iFCrd514ufozolkHEM6JECenaZNsQ2uC13JeFJxF7',
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuD0aDCUC0dfZHHSC_IuzGFsnqiYPb3uXC49-9iZtiF51pqGG6ZAclNA9aijoBo7CntWO6zUrcLx1JorCArcnsTeKcC4UXZaCU6emS4mDQsCWJAgfBx6QPp1YHkvz_vOgvutC9szoUYcAa_odszffXcxxbKXGE2nzZJm11cfEaLEAnoCfFcIyjLPB3JYrb5c3bEMYlwKq3G6wgihMRKWFn-VSuHlxit-ITNIXMv0XfJnJ3HiSDmEqwrHl7FImjZwD0OnIHLPpW78bfIM'
+                                    ].map((url, i) => (
+                                        <div key={i} className="flex shrink-0 snap-center w-full px-4 pt-2">
+                                            <div className="w-full aspect-video rounded-xl bg-gray-200 dark:bg-surface-dark bg-cover bg-center shadow-lg relative overflow-hidden group" style={{backgroundImage: `url('${url}')`}}>
+                                                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors"></div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="flex justify-center gap-1.5 pb-2">
+                                    <div className="h-1.5 w-4 rounded-full bg-primary"></div>
+                                    <div className="h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                                    <div className="h-1.5 w-1.5 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                                </div>
+                            </div>
+
+                            <div className="px-4 pt-2 pb-4">
+                                <div className="flex items-start justify-between gap-4">
+                                    <h1 className="text-2xl font-bold leading-tight text-slate-900 dark:text-white">Premium AC Deep Cleaning</h1>
+                                </div>
+                                <div className="mt-4 flex items-center justify-between rounded-lg bg-white dark:bg-surface-dark p-3 shadow-sm border border-gray-100 dark:border-gray-800">
+                                    <div className="flex items-center gap-3">
+                                        <div className="h-12 w-12 rounded-full bg-gray-200 dark:bg-gray-700 bg-cover bg-center" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRSHgahtM7J-MITXpHlYEQOyL8AcrtH6L2FtMXFHufHjksXQvKjjKho81qx2ieFTo5_kaFs4KdDxuRmuEMl0egUZ4k008mKkbzhGyYD1CUB8LESltx0KR0c2g64ItHmiZ4xhKgxlwJSgZdS-yJqHoKWcu4Ny_g6lXaSymIfkfvaPe4G58Bt_OFJsvcWrSAWdC3wCDpkSiUDCekETyXw2hPKYy7X4OBlnuvpWfMQeW7VyxbY5MrXBEYqwLhVRwo_1GqevT0YMkLPMaK")'}}></div>
+                                        <div className="flex flex-col">
+                                            <div className="flex items-center gap-1.5">
+                                                <span className="font-semibold text-slate-900 dark:text-white">Kam Tech Solutions</span>
+                                                <span className="material-symbols-outlined text-primary text-[16px]">verified</span>
+                                            </div>
+                                            <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
+                                                <span className="material-symbols-outlined text-yellow-400 text-[16px] fill-current">star</span>
+                                                <span className="font-medium text-slate-900 dark:text-white">4.8</span>
+                                                <span>(120 reviews)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span className="material-symbols-outlined text-gray-400">chevron_right</span>
+                                </div>
+                            </div>
+
+                            <div className="px-4 pb-6">
+                                <div className="flex flex-col rounded-xl bg-primary/10 dark:bg-surface-dark border border-primary/20 p-5">
+                                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Price per unit</p>
+                                    <div className="mt-1 flex items-baseline justify-between">
+                                        <p className="text-3xl font-bold text-primary">$45.00</p>
+                                        <span className="rounded-full bg-primary/20 px-2.5 py-1 text-xs font-semibold text-primary">Best Value</span>
+                                    </div>
+                                    <div className="mt-3 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+                                        <span className="material-symbols-outlined text-[18px]">local_offer</span>
+                                        <span>Includes service charge & taxes</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="px-4">
+                                <h3 className="mb-3 text-lg font-bold text-slate-900 dark:text-white">About Service</h3>
+                                <div className="prose prose-sm prose-slate dark:prose-invert text-gray-600 dark:text-gray-300 leading-relaxed">
+                                    <p>Restore your AC's efficiency with our Premium Deep Cleaning service. We use high-pressure water jets and eco-friendly cleaning agents to remove dust, mold, and bacteria from deep within your unit.</p>
+                                    <ul className="mt-4 space-y-3">
+                                        {[
+                                            'Comprehensive filter & coil cleaning',
+                                            'Drainage system flushing to prevent leaks',
+                                            'Gas pressure check included'
+                                        ].map((item, i) => (
+                                            <li key={i} className="flex items-start gap-3">
+                                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-500/10 text-green-600 dark:text-green-400">
+                                                    <span className="material-symbols-outlined text-[16px]">check</span>
+                                                </div>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className="my-6 h-px w-full bg-gray-200 dark:bg-gray-800"></div>
+
+                            <div className="px-4 pb-6">
+                                <div className="mb-4 flex items-center justify-between">
+                                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">Reviews</h3>
+                                    <a className="text-sm font-semibold text-primary hover:underline" href="#">View All</a>
+                                </div>
+                                <div className="space-y-4">
+                                    <div className="rounded-lg bg-white dark:bg-surface-dark p-4 shadow-sm border border-gray-100 dark:border-gray-800">
+                                        <div className="flex items-center justify-between">
+                                            <div className="flex items-center gap-2">
+                                                <div className="h-8 w-8 rounded-full bg-gray-300 bg-cover bg-center" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHg8d_ybXGMl0JfmBz2qwNO8dWdNcTPIZ6Dj35n9RJm1Zj0Dylk6EG_NvaIHrOmpGPe769GkuGzpPGRVZ-qGiP8gRV_n7KNKfDinCw-MjE8SHdHtqfjB-SpEEWCfPjKUXvACn-9CTGSHcViio5t-yKlpfVebhEcyQgxg5wcqqNWDYGfPlgEe10qL2QE29mIGut6rBj6ITmsFxBVLPFC-4qm2JdD1Ak4ShroiNyPHHlRRX2lpdGOh1ueRQve4NSXkKCPd4cLZ_oAMEU")'}}></div>
+                                                <span className="text-sm font-semibold text-slate-900 dark:text-white">Alex M.</span>
+                                            </div>
+                                            <span className="text-xs text-gray-500">2 days ago</span>
+                                        </div>
+                                        <div className="mt-2 flex text-yellow-400">
+                                            {[...Array(5)].map((_,i)=><span key={i} className="material-symbols-outlined text-[16px] fill-current">star</span>)}
+                                        </div>
+                                        <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">Great service, very punctual! The technician explained everything clearly and left no mess behind.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="px-4 pb-8">
+                                <h3 className="mb-3 text-lg font-bold text-slate-900 dark:text-white">Service Area</h3>
+                                <div className="w-full h-32 rounded-lg bg-gray-200 dark:bg-surface-dark bg-cover bg-center overflow-hidden relative" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCEVviPe88VQzieiqvfbCrzfbWCort7MHTzlh8GXln3W8qbxylFdhkKuPu8yYfUmKAZYoNT6PGy9CrCh1GaIACRISHnvOd5D8JQSiCB4oFphV7R-grvLK5cd-MZESGza3SnX9hIF3sOCeQvio2DrAZfo8wKby4ofQk5fuFhe1ITAVvtBZ2jq-mwXt1Lj_EEPYWD1Ol_FsK6CYG-CTbyxROvIpcT_cRvhSy-QSAw0DkHoLQ2ufAV0eLU8xKgHNvlSsFA7Jm3L6s-MWIL")'}}>
+                                    <div className="absolute inset-0 flex items-center justify-center bg-black/30">
+                                        <button className="bg-white/90 text-black px-4 py-2 rounded-full text-sm font-semibold backdrop-blur-sm shadow-lg flex items-center gap-2">
+                                            <span className="material-symbols-outlined text-[18px]">map</span> View Coverage
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+
+                        <div className="absolute bottom-0 left-0 right-0 border-t border-gray-200 dark:border-gray-800 bg-background-light dark:bg-background-dark p-4 pb-8 safe-area-pb">
+                            <div className="flex items-center justify-between gap-4">
+                                <div className="flex flex-col">
+                                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Total Price</span>
+                                    <span className="text-xl font-bold text-slate-900 dark:text-white">$45.00</span>
+                                </div>
+                                <button className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary py-3.5 px-6 text-base font-bold text-white shadow-lg shadow-primary/30 transition-transform active:scale-[0.98]">
+                                    <span>Book Now</span>
+                                    <span className="material-symbols-outlined text-[20px]">calendar_today</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- App Shell ---
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<LoginScreen />} />
+                        <Route path="/technology" element={<TechnologyScreen />} />
+                        <Route path="/security" element={<SecurityScreen />} />
+                        <Route path="/performance" element={<PerformanceScreen />} />
+                        <Route path="/marketplace" element={<MarketplaceScreen />} />
+                        <Route path="/service-detail" element={<ServiceDetailScreen />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

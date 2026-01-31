@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Service Dashboard - Kam Tech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }.toggle-checkbox:checked + .toggle-label {
+            @apply bg-primary;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            @apply translate-x-5;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<div class="max-w-md mx-auto min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-4 pb-2">
+<div class="flex items-center justify-between mb-2">
+<div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Business Dashboard</p>
+<h1 class="text-2xl font-bold tracking-tight">Service Manager</h1>
+</div>
+<div class="size-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center overflow-hidden border-2 border-primary/20">
+<span class="material-symbols-outlined text-slate-500">person</span>
+</div>
+</div>
+</header>
+<main class="flex-1 px-4 py-2">
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="bg-white dark:bg-[#1c2a33] p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">calendar_month</span>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Total Bookings</p>
+</div>
+<p class="text-2xl font-bold tracking-tight">1,284</p>
+<div class="flex items-center mt-1 text-[10px] text-emerald-500 font-semibold">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>+12.5%</span>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1c2a33] p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/50">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-emerald-500 text-sm">payments</span>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Revenue</p>
+</div>
+<p class="text-2xl font-bold tracking-tight">$8,420</p>
+<div class="flex items-center mt-1 text-[10px] text-emerald-500 font-semibold">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>+8.2%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">My Services</h2>
+<button class="text-primary text-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                    Add New
+                </button>
+</div>
+<div class="space-y-3">
+<div class="bg-white dark:bg-[#1c2a33] p-4 rounded-2xl border border-slate-100 dark:border-slate-800/50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-2xl">home_repair_service</span>
+</div>
+<div>
+<h3 class="font-semibold text-[15px]">General Maintenance</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">42 bookings this week</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full transition-colors relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-transform"></div>
+</label>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1c2a33] p-4 rounded-2xl border border-slate-100 dark:border-slate-800/50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-2xl">electrical_services</span>
+</div>
+<div>
+<h3 class="font-semibold text-[15px]">Electrical Repair</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">18 bookings this week</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full transition-colors relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-transform"></div>
+</label>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1c2a33] p-4 rounded-2xl border border-slate-100 dark:border-slate-800/50 flex items-center justify-between opacity-70">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-2xl">plumbing</span>
+</div>
+<div>
+<h3 class="font-semibold text-[15px]">Plumbing Emergency</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Currently Disabled</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full transition-colors relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-transform"></div>
+</label>
+</div>
+</div>
+<div class="bg-white dark:bg-[#1c2a33] p-4 rounded-2xl border border-slate-100 dark:border-slate-800/50 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-2xl">cleaning_services</span>
+</div>
+<div>
+<h3 class="font-semibold text-[15px]">Deep Cleaning</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">5 bookings this week</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only toggle-checkbox" type="checkbox"/>
+<div class="toggle-label w-11 h-6 bg-slate-300 dark:bg-slate-700 rounded-full transition-colors relative after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-transform"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="mt-8 mb-10 bg-gradient-to-br from-primary to-blue-600 p-6 rounded-2xl text-white shadow-lg shadow-primary/20 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-lg font-bold mb-1">Boost Your Visibility</h3>
+<p class="text-white/80 text-xs mb-4 max-w-[200px]">Get 2x more bookings by featuring your services at the top of search results.</p>
+<button class="bg-white text-primary px-4 py-2 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors">
+                        Learn More
+                    </button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] opacity-10">rocket_launch</span>
+</div>
+</main>
+<nav class="fixed bottom-0 max-w-md w-full bg-white/80 dark:bg-background-dark/80 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 flex justify-around items-center py-2 pb-6">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Overview</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">handyman</span>
+<span class="text-[10px] font-bold">Services</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px]">Bookings</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px]">Analytics</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Settings</span>
+</button>
+</nav>
+<div class="h-24"></div>
+</div>
+
+</body></html>

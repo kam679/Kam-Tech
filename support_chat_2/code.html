@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payout &amp; Bank Details</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "card-dark": "#1a262d",
+                        "border-dark": "#283339"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased;
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col">
+<header class="shrink-0 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20">
+<div class="flex items-center justify-between p-4 pt-12 pb-3">
+<div class="flex items-center gap-3">
+<button class="text-slate-900 dark:text-white flex items-center justify-center rounded-full active:bg-gray-200 dark:active:bg-gray-800 transition-colors p-1 -ml-1">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Payout &amp; Bank Details</h1>
+</div>
+<button class="text-primary p-1">
+<span class="material-symbols-outlined" style="font-size: 24px;">info</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto no-scrollbar pb-10">
+<section class="p-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-sm font-semibold text-slate-500 dark:text-[#9cb0ba] uppercase tracking-wider">Bank Accounts</h2>
+<span class="text-[10px] bg-green-500/10 text-green-500 px-2 py-0.5 rounded-full font-bold">SECURE</span>
+</div>
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-border-dark rounded-2xl p-4 mb-3 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-size: 28px;">account_balance</span>
+</div>
+<div>
+<h3 class="font-bold text-base">Chase Business Checking</h3>
+<p class="text-slate-500 dark:text-[#9cb0ba] text-sm">•••• 8829</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="flex items-center gap-1 text-[11px] font-bold text-green-500 bg-green-500/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined" style="font-size: 14px; font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Verified
+                        </span>
+</div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-4 border-2 border-dashed border-gray-200 dark:border-border-dark rounded-2xl text-slate-500 dark:text-[#9cb0ba] font-semibold hover:border-primary hover:text-primary transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">add_circle</span>
+                Add Bank Account
+            </button>
+</section>
+<section class="p-4">
+<h2 class="text-sm font-semibold text-slate-500 dark:text-[#9cb0ba] uppercase tracking-wider mb-4">Payout Settings</h2>
+<div class="bg-white dark:bg-card-dark border border-gray-200 dark:border-border-dark rounded-2xl overflow-hidden shadow-sm">
+<div class="p-4 border-b border-gray-200 dark:border-border-dark">
+<label class="text-xs font-medium text-slate-400 dark:text-[#6b7d87] block mb-3">PAYOUT FREQUENCY</label>
+<div class="flex bg-gray-100 dark:bg-background-dark p-1 rounded-xl">
+<button class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 dark:text-[#9cb0ba]">Daily</button>
+<button class="flex-1 py-2 text-sm font-bold rounded-lg bg-white dark:bg-card-dark text-primary shadow-sm border border-gray-200 dark:border-border-dark">Weekly</button>
+<button class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-500 dark:text-[#9cb0ba]">Monthly</button>
+</div>
+</div>
+<div class="p-4 bg-primary/5">
+<div class="flex justify-between items-center mb-1">
+<span class="text-slate-500 dark:text-[#9cb0ba] text-sm">Next Scheduled Payout</span>
+<span class="text-slate-900 dark:text-white font-bold">Oct 24, 2023</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-500 dark:text-[#9cb0ba] text-sm">Estimated Amount</span>
+<span class="text-primary text-xl font-bold">$1,240.50</span>
+</div>
+</div>
+</div>
+</section>
+<section class="px-6 py-4 flex items-start gap-3 opacity-60">
+<span class="material-symbols-outlined text-slate-400" style="font-size: 20px;">lock</span>
+<p class="text-xs text-slate-400 leading-relaxed">
+                Your financial data is encrypted and handled securely. Payouts are subject to standard verification periods of 2-3 business days.
+            </p>
+</section>
+</main>
+<footer class="shrink-0 p-4 border-t border-gray-200 dark:border-gray-800 bg-background-light dark:bg-background-dark">
+<button class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-4 rounded-2xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98]">
+            Save Changes
+        </button>
+</footer>
+
+</body></html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manage Team Members</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1c262c",
+                        "text-primary-light": "#11181c",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#637588",
+                        "text-secondary-dark": "#9cb0ba",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden pb-28">
+<header class="sticky top-0 z-10 flex items-center justify-between bg-surface-light dark:bg-background-dark p-4 border-b border-gray-200 dark:border-gray-800">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-text-primary-light dark:text-white transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Manage Team</h1>
+</header>
+<main class="flex flex-col gap-4 p-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary-light dark:text-text-secondary-dark text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-xl border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-surface-dark text-sm focus:border-primary focus:ring-primary dark:text-white" placeholder="Search team members..." type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark mb-1">Total Staff</p>
+<p class="text-2xl font-bold">12</p>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark mb-1">On Duty</p>
+<div class="flex items-center gap-2">
+<p class="text-2xl font-bold text-green-500">8</p>
+<span class="h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 px-1">
+<h3 class="text-base font-bold">Team Members</h3>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Sorted by Role</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 p-4 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Sarah Johnson" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbsGO2AhTC_WmbKfjvR1p90e6Sm1h4msjHLih13l6_V7eKSn3g7PjbdtsCR7sR3R_l1XROl8IOHsD_JfQ8y2RbVMG7yhWKqWTKOECOOj14IcnVsnjWZYYiiq_x-MGXmQ1AYCxGLu_KZbSGGSGDpSymz1fUcy1sp6agSREnkw70gJlD4ff5biMhDW27j7TLBialr2dplpaIR4G_ElhCKVcnHL80g0M0If0wuIqVgEBEJ3Qn96LL2prXHAzei5BGXfPKsjcOB_V8EU9Y"/>
+<span class="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface-light dark:border-surface-dark bg-green-500"></span>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-sm">Sarah Johnson</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-300 uppercase">Admin</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">• Active Now</span>
+</div>
+</div>
+<button class="flex size-9 items-center justify-center rounded-lg bg-gray-50 dark:bg-gray-800 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 p-4 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Elena Rodriguez" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBJ-DeSTFPVFkeP-6Gm8Zu4dTehvEZ3ZAnUQ0X4qjtYp9rrr1uFjvNhQ4XRSdQm22gc0anS3gVgtcn5hWMfMlKiYPiU_p0JryIiZlsvtl4FFFLcuqDkKzahYTGW5jDd-dFZAL8DuhC4CiSPdsV55H2sF6FSSpRJpvN-jrNkX3ulgr7XINE08WlokWzthaO4QIkmfdqpmfKToZnat5364xGik1mtpcNM3YxwyWjcQoq2oxWtKvyfAacB1BTXNEpIir2y3w70-VvF4N1"/>
+<span class="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface-light dark:border-surface-dark bg-green-500"></span>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-sm">Elena Rodriguez</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 uppercase">Specialist</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">• 4 active bookings</span>
+</div>
+</div>
+<button class="flex size-9 items-center justify-center rounded-lg bg-gray-50 dark:bg-gray-800 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 p-4 shadow-sm opacity-80">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Marcus Chen" class="w-12 h-12 rounded-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXDpshSHSjlQY5AVWGk0Fs8EJANHN91rgt75QLvql_N36PnkJzPUqb0pqD9rrvyu6_74HbPwQSVasuYEiCZkYztVbTw7MEAes-JN4qEOxiLvMhTvy4ivJogB9B0OYqlOJqCjB8J5WiJDAmgGOb7Oy1Qfy4ko342S8U4tI-KegqffNrNP-1laL4y87iIJuFa98ZdngaLpX5aq5KOqiRKQLAvUEAKHEs2D6EqvWC9w4hAT9ezWsv4DNmNoFa9XRiB7sy1RDGiE7orImy"/>
+<span class="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface-light dark:border-surface-dark bg-orange-400"></span>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-sm">Marcus Chen</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800 text-text-secondary-light dark:text-text-secondary-dark uppercase">Staff</span>
+<span class="text-xs text-orange-600 dark:text-orange-400 font-medium">• On Leave (until Oct 15)</span>
+</div>
+</div>
+<button class="flex size-9 items-center justify-center rounded-lg bg-gray-50 dark:bg-gray-800 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-gray-100 dark:border-gray-800 p-4 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Maya Williams" class="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjJf0195yq8axcCOKi4IFwkwxXoog56jhExQxn3RSi4ra9Q88HmENrAh4uBxtGk_98JsjjNoEnIq4AKDTU_5xftBhimLEhxlbxPthEflyA2JK8JkwF82NfZJ26gp5K3FLByG-7eXKKX9YZhOL0cMvW2hjPkEytXwmLra5UcZDr5R8I7r8N3GRjPK_Z_v2krxFzda098PK203HgOs-ZrxVmqGUxwjgxRViSYy9FEA77qGhNnAhBVvxE4j0J_rl7a9KvRMTzyKbODeeG"/>
+<span class="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full border-2 border-surface-light dark:border-surface-dark bg-green-500"></span>
+</div>
+<div class="flex-1">
+<h4 class="font-semibold text-sm">Maya Williams</h4>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 uppercase">Specialist</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">• Active Now</span>
+</div>
+</div>
+<button class="flex size-9 items-center justify-center rounded-lg bg-gray-50 dark:bg-gray-800 text-text-secondary-light dark:text-text-secondary-dark hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-0 w-full bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark dark:to-transparent pt-10 pb-6 px-4 z-20">
+<button class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-4 px-6 rounded-xl shadow-xl flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">person_add</span>
+<span>Add Team Member</span>
+</button>
+</div>
+</div>
+
+</body></html>

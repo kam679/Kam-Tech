@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Marketplace</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c36",
+                        "secondary-text": "#64748b",
+                        "dark-secondary-text": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-x-hidden transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col mx-auto max-w-md bg-background-light dark:bg-background-dark shadow-xl overflow-hidden">
+<div class="sticky top-0 z-50 flex flex-col bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-start cursor-pointer transition-opacity hover:opacity-70">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Marketplace</h2>
+<div class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-end cursor-pointer transition-opacity hover:opacity-70">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+</div>
+</div>
+<div class="px-4 pb-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border-none rounded-xl leading-5 bg-surface-light dark:bg-surface-dark text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 sm:text-sm" placeholder="Find services, businesses..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">tune</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 pb-2">
+<div class="flex gap-3 overflow-x-auto px-4 pb-2 no-scrollbar snap-x">
+<button class="snap-start shrink-0 flex items-center gap-2 rounded-full bg-primary text-white px-4 py-2 text-sm font-semibold shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+                    All
+                </button>
+<button class="snap-start shrink-0 flex items-center gap-2 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">brush</span>
+                    Beauty
+                </button>
+<button class="snap-start shrink-0 flex items-center gap-2 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">plumbing</span>
+                    Home Services
+                </button>
+<button class="snap-start shrink-0 flex items-center gap-2 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+                    Automotive
+                </button>
+<button class="snap-start shrink-0 flex items-center gap-2 rounded-full bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">fitness_center</span>
+                    Wellness
+                </button>
+</div>
+</div>
+<div class="px-4 py-2">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Popular Near You</h3>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">See All</a>
+</div>
+</div>
+<div class="flex flex-col gap-4 px-4 pb-20">
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 transition-all hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzyN15qLimn8_So8xvNhfPQd3eyCEuFAMvpIZ68UnX2ffKEnnwbCarekpnJk0_jtVvA3sl9QlehINVzahUCVaSGFreEuGcFDlqTLrP3KVEX341MGQPudYHV5RczTDL05UJDgDyGRnJ17AlcsusiQsrSdIsRiIBsAG58XYf1duGCl2NHEOSZeZoGLbq9YfSuSEz5CJcDHEB6vqWsi9A--ga75HUCbBoB7ZIRaDVTwu9L6t987NVilGmuC9SXKzqOMLMd4tUlHPgxaL4");'></div>
+<div class="absolute top-3 right-3 rounded-full bg-white/90 dark:bg-black/60 px-2 py-1 text-xs font-bold backdrop-blur-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[14px] fill-1">star</span>
+                        4.9 (128)
+                    </div>
+<div class="absolute top-3 left-3 rounded-full bg-primary/90 text-white px-2 py-1 text-xs font-bold backdrop-blur-sm">
+                        Tech Support
+                    </div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h4 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1">Professional PC Repair</h4>
+<p class="text-xs text-secondary-text dark:text-dark-secondary-text font-medium mb-2">Kam Tech Solutions</p>
+</div>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Available Today</span>
+<span class="mx-1">•</span>
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>2.5 km</span>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3 mt-1">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Starting at</span>
+<span class="text-lg font-bold text-slate-900 dark:text-white">$45.00</span>
+</div>
+<button class="rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-semibold px-4 py-2 transition-colors">
+                            Book Now
+                        </button>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 transition-all hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvWCFopIjAaPZ6Qf_J6MPMHINTHFmp0PfUx6M8g-Oh972_xWbZPrXrqq_N7CRDIeNjpfksGS4Pj7ryxPn4uZsxUVN6HyLdlKZa34xgH01I8EOcW0FSoIO4mmfHnmh9xgjxMZnz8OPzbQD2-FuZ7bRUHqOvJT5sJ5cYlS9e_OQRZpWBnRTVEhK0v1bESn2j2kQL4jZlr0Gxn_MtrxSp4FhtgYmdvNlp0ngKgC8e-8AK7eO-m4Jr9P3FU8lwJ4p5g9KL5IH1KpZrLrIB");'></div>
+<div class="absolute top-3 right-3 rounded-full bg-white/90 dark:bg-black/60 px-2 py-1 text-xs font-bold backdrop-blur-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[14px] fill-1">star</span>
+                        4.7 (85)
+                    </div>
+<div class="absolute top-3 left-3 rounded-full bg-purple-600/90 text-white px-2 py-1 text-xs font-bold backdrop-blur-sm">
+                        Home Services
+                    </div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h4 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1">Full House Cleaning</h4>
+<p class="text-xs text-secondary-text dark:text-dark-secondary-text font-medium mb-2">Sparkle Cleaners</p>
+</div>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Next Slot: Tomorrow</span>
+<span class="mx-1">•</span>
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>5.0 km</span>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3 mt-1">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Starting at</span>
+<span class="text-lg font-bold text-slate-900 dark:text-white">$80.00</span>
+</div>
+<button class="rounded-lg bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold px-4 py-2 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 transition-all hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAr-EEuW8KyRgdPO3xOE3A9BVj-gQg6WDgA0qN3GKLAMHvDsK9KgBkevDcIbzzeSe9v2yJfaSUng835p8WG1mBrlj84ZWBZq-3t7IRnq0nbcMZsz-oE2-myQ9eik4XdpLCxK4OguweTeP6SneCqsiPng5B-EL_M47uTKgUntNUmF_jxlefaeQ43mS9Qth4IEJAkgeYpzh-oKYtzJ6_X0mU2rfqsUeQRAiwYFu1ByVU-GX_K-sq28TXaYPAcdVLnYAjgj7c8NTvPtvOY");'></div>
+<div class="absolute top-3 right-3 rounded-full bg-white/90 dark:bg-black/60 px-2 py-1 text-xs font-bold backdrop-blur-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[14px] fill-1">star</span>
+                        5.0 (42)
+                    </div>
+<div class="absolute top-3 left-3 rounded-full bg-orange-500/90 text-white px-2 py-1 text-xs font-bold backdrop-blur-sm">
+                        Automotive
+                    </div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h4 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1">Express Oil Change</h4>
+<p class="text-xs text-secondary-text dark:text-dark-secondary-text font-medium mb-2">Turbo Auto Care</p>
+</div>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Open Now</span>
+<span class="mx-1">•</span>
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>1.2 km</span>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3 mt-1">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Starting at</span>
+<span class="text-lg font-bold text-slate-900 dark:text-white">$35.00</span>
+</div>
+<button class="rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-semibold px-4 py-2 transition-colors">
+                            Book Now
+                        </button>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col overflow-hidden rounded-2xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 transition-all hover:shadow-md">
+<div class="relative h-40 w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAy6ySd4Z7wBvpxEgrcqKv73zaIuMH0oHhUcK2qRY88gZRib7hR-f8_pWZr0IDfnM1rwN1Az80vhralbhJmrxZ9lCvcwNIVCDx1OElRcAkVS_Mh6wICMGu7-2OCxUBkCabfFCy-TpzP3ERiEfyOOqNSevoXPBjLeiKzRgPkTJRj1Ytq1PaTeRiPlEFO4VHwa_ScrYd1deHFVgI9lmVBOk3aVWtI5vnhFpXtJTJsREqLa6KC7vHzrFg7m-qC4Z7nTbECf6fCuptUS53B");'></div>
+<div class="absolute top-3 right-3 rounded-full bg-white/90 dark:bg-black/60 px-2 py-1 text-xs font-bold backdrop-blur-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-[14px] fill-1">star</span>
+                        4.8 (210)
+                    </div>
+<div class="absolute top-3 left-3 rounded-full bg-pink-500/90 text-white px-2 py-1 text-xs font-bold backdrop-blur-sm">
+                        Beauty
+                    </div>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-1">
+<div>
+<h4 class="text-base font-bold text-slate-900 dark:text-white line-clamp-1">Luxury Spa &amp; Massage</h4>
+<p class="text-xs text-secondary-text dark:text-dark-secondary-text font-medium mb-2">Serenity Wellness</p>
+</div>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+<div class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>Next Slot: 2:00 PM</span>
+<span class="mx-1">•</span>
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>0.8 km</span>
+</div>
+<div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-700/50 pt-3 mt-1">
+<div class="flex flex-col">
+<span class="text-xs text-slate-500">Starting at</span>
+<span class="text-lg font-bold text-slate-900 dark:text-white">$90.00</span>
+</div>
+<button class="rounded-lg bg-surface-light dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-sm font-semibold px-4 py-2 transition-colors">
+                            View Details
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-6 right-6 z-40 lg:hidden">
+<button class="flex items-center justify-center h-14 w-14 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-xl hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-2xl">map</span>
+</button>
+</div>
+</div>
+
+</body></html>

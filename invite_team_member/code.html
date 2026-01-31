@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invite Team Member - Kam Tech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Inter", sans-serif;
+    -webkit-tap-highlight-color: transparent
+    }
+.custom-select-icon {
+    appearance: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBJ2LmjQCZ_Sxm9Po05P10m-m1Nh0D38SeJ15VeDFAGeVgUGgsHML4zMowPIVZfqF53qgf9-rEuLdR57V2FD278tqJ1xD3G8C4kck-wlwcv1YMc6LbG1Xypp5QqZYGuAogQ0kpnBOaLsuDlaLhfVkdbdDUW4RzkBG04mkyCqxsTJiUjtHMNMHZpy0A-du_TuEW6-mvkUF3vvKgBZ4GTopC3IFiolof7DmuPNEt30IRTmkNePIxkIkw6FXtNG3ShDlQgcQLb17wNL12d);
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em
+    }</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto w-full">
+<button class="text-primary flex items-center justify-center h-10 w-10 -ml-2 hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-8">Invite Team Member</h2>
+</div>
+</header>
+<main class="flex-1 max-w-md mx-auto w-full pb-32">
+<!-- Add New Member Section -->
+<section class="mt-4">
+<h3 class="text-lg font-bold px-4 py-2">Add New Member</h3>
+<p class="px-4 text-sm text-slate-500 dark:text-slate-400 mb-4">Set up their profile and platform permissions.</p>
+<div class="space-y-2">
+<!-- Contact Input -->
+<div class="flex flex-col px-4 py-2">
+<label class="flex flex-col w-full">
+<p class="text-sm font-medium pb-2 text-slate-700 dark:text-slate-300">Email or Phone Number</p>
+<input class="form-input w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/50 focus:border-primary focus:ring-1 focus:ring-primary h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-4 text-base transition-all" placeholder="e.g. name@company.com" type="text"/>
+</label>
+</div>
+<!-- Role Selection -->
+<div class="flex flex-col px-4 py-2">
+<label class="flex flex-col w-full">
+<p class="text-sm font-medium pb-2 text-slate-700 dark:text-slate-300">Assign Role</p>
+<select class="custom-select-icon form-select w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/50 focus:border-primary focus:ring-1 focus:ring-primary h-14 px-4 text-base transition-all appearance-none">
+<option disabled="" selected="" value="">Select a role</option>
+<option value="manager">Manager</option>
+<option value="specialist">Specialist</option>
+<option value="staff">Staff Member</option>
+<option value="admin">Admin</option>
+</select>
+</label>
+</div>
+</div>
+</section>
+<!-- Divider -->
+<div class="h-8 border-b border-slate-200 dark:border-slate-800 mb-8 mx-4"></div>
+<!-- Pending Invites Section -->
+<section>
+<div class="flex items-center justify-between px-4 pb-4 pt-2">
+<h3 class="text-lg font-bold">Pending Invites</h3>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2.5 py-1 rounded-full">3 Pending</span>
+</div>
+<div class="px-4 space-y-3">
+<!-- List Item 1 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">person</span>
+</div>
+<div>
+<p class="font-semibold text-sm">sarah.j@kamtech.io</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Specialist • Sent 2h ago</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider font-bold text-primary bg-primary/10 px-2 py-1 rounded">Invited</span>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">cancel</span>
+</button>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">phone_iphone</span>
+</div>
+<div>
+<p class="font-semibold text-sm">+1 (555) 012-3456</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Staff Member • Sent yesterday</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider font-bold text-primary bg-primary/10 px-2 py-1 rounded">Invited</span>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">cancel</span>
+</button>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/40 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">person</span>
+</div>
+<div>
+<p class="font-semibold text-sm">mike.ross@gmail.com</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Manager • Sent 3 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] uppercase tracking-wider font-bold text-primary bg-primary/10 px-2 py-1 rounded">Invited</span>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-lg">cancel</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Button -->
+<footer class="fixed bottom-0 left-0 right-0 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 p-4 pb-8">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">send</span>
+                Send Invite
+            </button>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Dashboard - Quick Actions</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0b95da",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101c22",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1b2327",
+                        "text-primary-light": "#11181c",
+                        "text-primary-dark": "#ffffff",
+                        "text-secondary-light": "#637588",
+                        "text-secondary-dark": "#9cb0ba",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#3b4c54",
+                        "success": "#10b981",
+                        "danger": "#ef4444",
+                        "warning": "#f59e0b"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            min-height: 100dvh;
+        }
+        .pb-safe-area {
+            padding-bottom: env(safe-area-inset-bottom, 1.5rem);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            @apply bg-primary;
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            @apply translate-x-5;
+        }#quick-actions-menu:target {
+            display: flex;
+        }
+        #quick-actions-menu:target ~ #fab-trigger {
+            display: none;
+        }
+        .fab-backdrop {
+            display: none;
+        }
+        #quick-actions-menu:target + .fab-backdrop {
+            display: block;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-text-primary-light dark:text-text-primary-dark overflow-x-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col">
+<header class="sticky top-0 z-30 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-border-light dark:border-border-dark/30">
+<div class="flex items-center justify-between px-4 h-16">
+<div class="flex w-12 items-center justify-start">
+<button class="flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+<h1 class="text-lg font-bold flex-1 text-center tracking-tight">Business Dashboard</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="relative">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-danger rounded-full border-2 border-background-dark"></span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-6 p-4 pb-32">
+<section>
+<div class="flex items-baseline gap-2 mb-1">
+<h2 class="text-2xl font-bold">Hello, Alex</h2>
+<span class="text-success text-sm font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12%
+                </span>
+</div>
+<p class="text-text-secondary-dark text-sm">Your business is growing steadily today.</p>
+</section>
+<section class="flex flex-col gap-3">
+<h3 class="text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-widest px-1">Common Tasks</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex flex-col items-start gap-3 active:scale-95 transition-transform">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">add_box</span>
+</div>
+<span class="font-bold text-sm">Add Service</span>
+</button>
+<button class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex flex-col items-start gap-3 active:scale-95 transition-transform">
+<div class="w-10 h-10 rounded-xl bg-warning/10 flex items-center justify-center text-warning">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<span class="font-bold text-sm">Create Promotion</span>
+</button>
+<button class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex flex-col items-start gap-3 active:scale-95 transition-transform">
+<div class="w-10 h-10 rounded-xl bg-success/10 flex items-center justify-center text-success">
+<span class="material-symbols-outlined">send</span>
+</div>
+<span class="font-bold text-sm">Notifications</span>
+</button>
+<button class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex flex-col items-start gap-3 active:scale-95 transition-transform">
+<div class="w-10 h-10 rounded-xl bg-danger/10 flex items-center justify-center text-danger">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<span class="font-bold text-sm">View Analytics</span>
+</button>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-widest px-1">Shop Status</h3>
+<a class="text-xs text-primary font-semibold" href="#">Manage All</a>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+<span class="font-bold text-base">Open Today</span>
+</div>
+<span class="text-sm text-text-secondary-dark">09:00 - 18:00</span>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-4">
+<h3 class="text-xs font-bold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-widest px-1">Upcoming Closures</h3>
+<div class="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl p-4 flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-danger/10 flex items-center justify-center text-danger">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="font-bold text-sm">Thanksgiving Break</h4>
+<p class="text-[11px] text-text-secondary-dark uppercase tracking-tight">Nov 23 - Nov 25, 2023</p>
+</div>
+<span class="material-symbols-outlined text-text-secondary-dark">chevron_right</span>
+</div>
+</section>
+</main>
+<div class="fixed bottom-6 right-6 z-50">
+<div class="hidden flex-col items-end gap-3 mb-4 transition-all duration-300" id="quick-actions-menu">
+<div class="flex items-center gap-3">
+<span class="bg-surface-dark/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg border border-border-dark">Add Service</span>
+<button class="w-12 h-12 bg-surface-dark border border-border-dark rounded-full flex items-center justify-center text-primary shadow-xl">
+<span class="material-symbols-outlined">add_box</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-surface-dark/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg border border-border-dark">Promotion</span>
+<button class="w-12 h-12 bg-surface-dark border border-border-dark rounded-full flex items-center justify-center text-warning shadow-xl">
+<span class="material-symbols-outlined">campaign</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-surface-dark/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg border border-border-dark">Notification</span>
+<button class="w-12 h-12 bg-surface-dark border border-border-dark rounded-full flex items-center justify-center text-success shadow-xl">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-surface-dark/90 backdrop-blur-md px-3 py-1.5 rounded-lg text-xs font-bold shadow-lg border border-border-dark">Analytics</span>
+<button class="w-12 h-12 bg-surface-dark border border-border-dark rounded-full flex items-center justify-center text-danger shadow-xl">
+<span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+<a class="w-14 h-14 bg-background-dark border-2 border-primary text-primary rounded-full flex items-center justify-center shadow-2xl mt-2" href="#">
+<span class="material-symbols-outlined text-3xl">close</span>
+</a>
+</div>
+<a class="fab-backdrop fixed inset-0 bg-background-dark/60 backdrop-blur-sm z-[-1]" href="#"></a>
+<a class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl shadow-primary/40 active:scale-90 transition-transform" href="#quick-actions-menu" id="fab-trigger">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</a>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-border-light dark:border-border-dark/30 px-6 pb-safe-area pt-2 z-40">
+<div class="flex items-center justify-between h-14">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-secondary-dark">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-bold">Bookings</span>
+</button>
+<div class="w-12"></div> 
+<button class="flex flex-col items-center gap-1 text-text-secondary-dark">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-bold">Services</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-text-secondary-dark">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</div>
+</nav>
+</div>
+
+</body></html>

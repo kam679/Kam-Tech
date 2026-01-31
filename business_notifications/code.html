@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Notifications - Kam Tech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#0b95da",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101c22",
+            },
+            fontFamily: {
+              "display": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #0b95da;
+            border-radius: 50%;
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+<div class="max-w-md mx-auto min-h-screen flex flex-col bg-background-light dark:bg-background-dark relative shadow-2xl">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-20 bg-background-light dark:bg-background-dark/95 backdrop-blur-md px-4 pt-4 pb-2">
+<div class="flex items-center h-12 justify-between">
+<button class="text-slate-900 dark:text-white flex size-10 items-center justify-center hover:bg-slate-200 dark:hover:bg-white/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center justify-end">
+<button class="text-primary text-sm font-semibold leading-normal hover:opacity-80 transition-opacity">
+                        Mark all as read
+                    </button>
+</div>
+</div>
+<h1 class="text-slate-900 dark:text-white tracking-tight text-[32px] font-bold leading-tight mt-2">Notifications</h1>
+</header>
+<!-- Tabs -->
+<nav class="sticky top-[108px] z-20 bg-background-light dark:bg-background-dark/95 backdrop-blur-md pt-2">
+<div class="flex border-b border-slate-200 dark:border-slate-800 px-4 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-primary pb-[13px] pt-2" href="#">
+<p class="text-sm font-bold leading-normal tracking-wide">All</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-[#9cb0ba] pb-[13px] pt-2 hover:text-slate-700 dark:hover:text-white transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-wide">Bookings</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-transparent text-slate-500 dark:text-[#9cb0ba] pb-[13px] pt-2 hover:text-slate-700 dark:hover:text-white transition-colors" href="#">
+<p class="text-sm font-bold leading-normal tracking-wide">Payments</p>
+</a>
+</div>
+</nav>
+<!-- Notification List -->
+<main class="flex-1 overflow-y-auto pb-8">
+<div class="flex flex-col divide-y divide-slate-100 dark:divide-slate-800/50">
+<!-- New Notification (Unread) -->
+<div class="relative flex items-start gap-4 bg-primary/5 dark:bg-primary/10 px-6 min-h-[92px] py-4 hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<div class="unread-dot"></div>
+<div class="flex items-center justify-center rounded-xl bg-primary/20 text-primary shrink-0 size-12 mt-1">
+<span class="material-symbols-outlined">calendar_today</span>
+</div>
+<div class="flex flex-col flex-1 justify-start">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">New Appointment</p>
+<span class="text-primary text-xs font-medium">Just now</span>
+</div>
+<p class="text-slate-600 dark:text-[#9cb0ba] text-sm font-normal leading-relaxed line-clamp-2">John Doe booked a Service Audit for tomorrow at 2:00 PM.</p>
+</div>
+</div>
+<!-- Payment Notification -->
+<div class="flex items-start gap-4 px-6 min-h-[92px] py-4 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+<div class="flex items-center justify-center rounded-xl bg-green-500/10 text-green-500 shrink-0 size-12 mt-1">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<div class="flex flex-col flex-1 justify-start">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Payment Received</p>
+<span class="text-slate-400 dark:text-[#9cb0ba] text-xs">1h ago</span>
+</div>
+<p class="text-slate-600 dark:text-[#9cb0ba] text-sm font-normal leading-relaxed line-clamp-2">You received $450.00 from Client #4921 for the quarterly audit.</p>
+</div>
+</div>
+<!-- Unread System Update -->
+<div class="relative flex items-start gap-4 bg-primary/5 dark:bg-primary/10 px-6 min-h-[92px] py-4 hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors cursor-pointer">
+<div class="unread-dot"></div>
+<div class="flex items-center justify-center rounded-xl bg-orange-500/10 text-orange-500 shrink-0 size-12 mt-1">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div class="flex flex-col flex-1 justify-start">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-bold leading-tight">Platform Update</p>
+<span class="text-primary text-xs font-medium">3h ago</span>
+</div>
+<p class="text-slate-600 dark:text-[#9cb0ba] text-sm font-normal leading-relaxed line-clamp-2">Version 2.4 is live. New reporting features have been added to your dashboard.</p>
+</div>
+</div>
+<!-- Booking Notification -->
+<div class="flex items-start gap-4 px-6 min-h-[92px] py-4 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+<div class="flex items-center justify-center rounded-xl bg-primary/20 text-primary shrink-0 size-12 mt-1">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<div class="flex flex-col flex-1 justify-start">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Booking Cancelled</p>
+<span class="text-slate-400 dark:text-[#9cb0ba] text-xs">5h ago</span>
+</div>
+<p class="text-slate-600 dark:text-[#9cb0ba] text-sm font-normal leading-relaxed line-clamp-2">The appointment with Sarah Jenkins for June 12th has been cancelled.</p>
+</div>
+</div>
+<!-- Payment Reminder -->
+<div class="flex items-start gap-4 px-6 min-h-[92px] py-4 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+<div class="flex items-center justify-center rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 size-12 mt-1">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<div class="flex flex-col flex-1 justify-start">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Invoice Overdue</p>
+<span class="text-slate-400 dark:text-[#9cb0ba] text-xs">Yesterday</span>
+</div>
+<p class="text-slate-600 dark:text-[#9cb0ba] text-sm font-normal leading-relaxed line-clamp-2">Invoice #INV-2023-089 for $1,200.00 is now 3 days overdue.</p>
+</div>
+</div>
+<!-- Archived Style Notification -->
+<div class="flex items-start gap-4 px-6 min-h-[92px] py-4 opacity-70 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors cursor-pointer">
+<div class="flex items-center justify-center rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 size-12 mt-1">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div class="flex flex-col flex-1 justify-start">
+<div class="flex justify-between items-center mb-1">
+<p class="text-slate-900 dark:text-white text-base font-semibold leading-tight">New Client Profile</p>
+<span class="text-slate-400 dark:text-[#9cb0ba] text-xs">2d ago</span>
+</div>
+<p class="text-slate-600 dark:text-[#9cb0ba] text-sm font-normal leading-relaxed line-clamp-2">A new client profile has been created for "Green Valley Logistics".</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Tab Bar (iOS Style) -->
+<footer class="sticky bottom-0 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 pb-8 pt-3 px-6">
+<div class="flex justify-between items-center max-w-sm mx-auto">
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-medium">Schedule</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="text-[10px] font-bold">Alerts</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
